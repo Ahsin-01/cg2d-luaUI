@@ -589,3 +589,15 @@ function WinMgr.NrEncodeString(value) end
 ---@param value string
 ---@return string decoded
 function WinMgr.NrDecodeString(value) end
+
+-- ============================================================
+-- 2026-12-01 新增
+-- ============================================================
+
+---读取当前累计的鼠标滚轮增量，不消费（值保留到 ConsumeMouseWheelDelta 被调用）
+---一档滚轮为 120，正数向上、负数向下；与原生列表/地图共用同一份累计量
+---@return integer delta
+function WinMgr.PeekMouseWheelDelta() end
+
+---清空累计的鼠标滚轮增量，表示本次滚轮已被当前窗口消费
+function WinMgr.ConsumeMouseWheelDelta() end
