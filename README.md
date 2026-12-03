@@ -13,9 +13,12 @@ CrossGate LuaUI 模块化入口项目。
 - `GlobalEvent.lua`：通用事件列表。
 - `ModuleBase.lua`：模块基类，提供生命周期、资源释放、WinMgr 代理。
 - `ModuleSystem.lua`：模块加载、卸载、重载、列表，默认从 `luaUI\\` 下解析模块路径。
-- `ModuleConfig.lua`：模块启动配置，默认不加载任何模块。
+- `ModuleConfig.lua`：模块启动配置，先加载自动战斗，再加载用户配置的其他模块。
 - `luaUI\modules\`：业务模块目录。
+- `modules/autobattle.lua`：独立自动战斗模块，加载时注册回调，卸载时自动注销。
 - `luaUI\doc\`：接口文档与架构说明。
+
+自动战斗数据与辅助函数见 `doc/autobattle_docs.lua`。自定义策略可放在 `modules/autobattle/strategy.lua`，返回策略函数；未提供时保留原加载失败处理，不生成默认策略。
 
 ## 启用模块
 

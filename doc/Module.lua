@@ -44,7 +44,6 @@
 ---@alias ModuleChatMessageCallback fun(text: string): integer|nil
 ---@alias ModuleKeyPressCallback fun()
 ---@alias ModuleMouseWheelCallback fun(x: integer, y: integer, delta: integer): boolean|nil @x/y 为消息发生时的游戏坐标；delta 正上负下，常见一格 120；仅 true 拦截
----@alias ModuleBridgeCallback fun(msgHead: string, ...: string|number)
 
 ---@class GlobalEvent
 ---@field STOP table @事件停止标记
@@ -159,11 +158,11 @@ function ModuleBase:defer(fn, name) end
 function ModuleBase:own(resource, disposer, name) end
 
 ---接管带 Unregister 方法的订阅；模块卸载时自动注销。GlobalEventHandle 使用 defer 调用对应事件的 remove。
----@param handle LuaEventHandle|LuaBridgeHandle|nil
----@return LuaEventHandle|LuaBridgeHandle|nil handle
+---@param handle LuaEventHandle|nil
+---@return LuaEventHandle|nil handle
 function ModuleBase:ownEvent(handle) end
 
----@param handle LuaEventHandle|LuaBridgeHandle|nil
+---@param handle LuaEventHandle|nil
 ---@return boolean success
 function ModuleBase:unregisterHandle(handle) end
 
@@ -360,27 +359,37 @@ function ModuleBase:onMouseWheel(callback) end
 ---@return LuaEventHandle handle
 function ModuleBase:OnMouseWheel(callback) end
 
----注册 Bridge 消息回调；模块卸载时自动反注册
----@param msgHead string @消息头
----@param callback ModuleBridgeCallback @回调参数为 msgHead 和 sendBridge 传入的 string/number 参数
----@return LuaBridgeHandle handle @调用 handle:Unregister() 反注册
-function ModuleBase:onBridge(msgHead, callback) end
+---注册本会话的自动战斗处理器，新注册替换旧注册；卸载注销自己的句柄，不恢复旧处理器。
+---@param callback LuaAutoBattleCallback
+---@return LuaEventHandle handle
+function ModuleBase:onAutoBattleEvent(callback) end
 
----注册 Bridge 消息回调；模块卸载时自动反注册
----@param msgHead string @消息头
----@param callback ModuleBridgeCallback @回调参数为 msgHead 和 sendBridge 传入的 string/number 参数
----@return LuaBridgeHandle handle @调用 handle:Unregister() 反注册
-function ModuleBase:OnBridge(msgHead, callback) end
+---onAutoBattleEvent 的大写别名。
+---@param callback LuaAutoBattleCallback
+---@return LuaEventHandle handle
+function ModuleBase:OnAutoBattleEvent(callback) end
 
----发送 Bridge 消息，只投递到另一侧 luaState，不触发本侧回调
----@param msgHead string @消息头
----@param ... string|number @仅支持 string 或 number
-function ModuleBase:sendBridge(msgHead, ...) end
+---订阅本会话收到的跨会话消息，允许多个订阅；模块卸载自动注销。
+---@param callback LuaSessionRecvCallback
+---@return LuaEventHandle handle
+function ModuleBase:sessionOnRecv(callback) end
 
----发送 Bridge 消息，只投递到另一侧 luaState，不触发本侧回调
----@param msgHead string @消息头
----@param ... string|number @仅支持 string 或 number
-function ModuleBase:SendBridge(msgHead, ...) end
+---@param callback LuaSessionRecvCallback
+---@return LuaEventHandle handle
+function ModuleBase:SessionOnRecv(callback) end
+
+---发送给其他会话；返回是否入队，不等待接收方处理。
+---@param sessionId integer
+---@param data LuaSessionMessageData
+---@return boolean queued
+---@return string|nil error
+function ModuleBase:sessionSend(sessionId, data) end
+
+---@param sessionId integer
+---@param data LuaSessionMessageData
+---@return boolean queued
+---@return string|nil error
+function ModuleBase:SessionSend(sessionId, data) end
 
 ---@param fullPacket string @完整封包；未以 \n 结尾时自动补齐
 ---@return integer result

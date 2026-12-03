@@ -85,17 +85,18 @@ local function file_exists(path)
     return false
 end
 
-local function load_chunk(path, env)
+local function load_chunk(path, env, mode)
     local chunk, err
     if setfenv then
-        chunk, err = loadfile(path)
+        chunk, err = loadfile(path, mode)
         if not chunk then
             return nil, err
         end
         setfenv(chunk, env)
         return chunk
     end
-    chunk, err = loadfile(path, 't', env)
+    if mode == nil then mode = 't' end
+    chunk, err = loadfile(path, mode, env)
     if not chunk then
         return nil, err
     end
@@ -118,6 +119,7 @@ local function make_env(system, name, opt)
         unpack = unpack,
         xpcall = xpcall,
         math = math,
+        bit = bit,
         string = string,
         table = table,
         coroutine = coroutine,
@@ -137,9 +139,15 @@ local function make_env(system, name, opt)
         GlobalEvent = GlobalEvent,
         CONST = readonly_proxy(rawget(_G, 'CONST')),
         WinMgr = readonly_proxy(rawget(_G, 'WinMgr')),
+        Bridge = readonly_proxy(rawget(_G, 'Bridge')),
         Player = readonly_proxy(rawget(_G, 'Player')),
         Graphic = readonly_proxy(rawget(_G, 'Graphic')),
         File = readonly_proxy(rawget(_G, 'File')),
+        CheckTarget = CheckTarget,
+        GetTime = GetTime,
+        LogToFile = LogToFile,
+        TakeRandomTarget = TakeRandomTarget,
+        CheckAndGetTarget = CheckAndGetTarget,
     }
 
     if system and type(system.opt) == 'table' and type(system.opt.globals) == 'table' then
@@ -161,8 +169,9 @@ local function make_env(system, name, opt)
         end
         return chunk()
     end
-    env.loadfile = function(path)
-        local chunk, err = load_chunk(runtime_path(path, system.basePath), env)
+    env.loadfile = function(path, mode, target_env)
+        if target_env == nil then target_env = env end
+        local chunk, err = load_chunk(runtime_path(path, system.basePath), target_env, mode)
         if not chunk then
             return nil, err
         end

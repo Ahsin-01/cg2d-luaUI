@@ -115,6 +115,58 @@ function LuaEventHandle:Unregister() end
 ---@alias LuaMouseWheelCallback fun(x: integer, y: integer, delta: integer): boolean|nil @x/y 为消息发生时的游戏坐标；delta 正上负下，常见一格 120；仅 true 拦截
 ---@alias LuaSceneStateChangedCallback fun(sceneType: integer, sceneState: integer, sessionId: integer) @仅所属会话的事件；sessionId 可传给 Player.GetBySessionId
 
+---@class LuaAutoBattleEntry
+---@field battlePos integer
+---@field name string
+---@field lv integer
+---@field imageNo integer
+---@field hp integer
+---@field fp integer
+---@field maxHp integer
+---@field maxFp integer
+---@field isPlayer boolean
+---@field isPet boolean
+---@field isDeath boolean
+---@field isTwoAction boolean
+---@field isPoison boolean
+---@field isSleep boolean
+---@field isStone boolean
+---@field isDrug boolean
+---@field isConfusion boolean
+---@field isForget boolean
+-- 战斗单位按所属会话实时读取；空槽或单位失效时字段为 nil。
+
+---@class LuaAutoBattleAction
+---@field type integer
+---@field skillId integer
+---@field techId integer
+---@field target integer
+---@field itemId integer
+
+---@class LuaAutoBattleInfo
+---@field battleTurn integer
+---@field battleType integer
+---@field battleField integer
+---@field partyCount integer
+---@field lastAction LuaAutoBattleAction[]|nil @简化模式的两条已录动作
+---@field entryList LuaAutoBattleEntry[] @20 个槽位；Lua 数组从 1 起算，动作目标保留原编号
+---@field CHK_TYPE_SIMPLE boolean
+---@field CHK_TYPE_LUA boolean
+---@field CHK_REC_ITEM boolean
+---@field CHK_REC_SKILL boolean
+---@field CHK_STOP_LV1 boolean
+---@field CHK_STOP_BOSS boolean
+---@field CHK_STOP_BAG_FULL boolean
+---@field CHK_STOP_LOST_PARTY boolean
+---@field CHK_STOP_DEATH boolean
+---@field CHK_TARGET_AUTO boolean
+---@field CHK_TARGET_LAST boolean
+---@field CHK_SKILL_LV_AUTO boolean
+---@field CHK_SKILL_LV_LAST boolean
+---@field SendAction fun(actionType: integer, param1?: integer, param2?: integer, param3?: integer): boolean @点号调用；动作编号和参数沿原自动战斗合同
+
+---@alias LuaAutoBattleCallback fun(battleInfo: LuaAutoBattleInfo, playerData: PlayerDataVal): integer|nil @数值 1 表示接纳，0/nil 表示未处理；布尔 true 不表示接纳
+
 ---@alias LuaVkList integer|integer[]
 
 ---@class LuaWindowParam
@@ -458,6 +510,13 @@ function WinMgr.GetAutoCopliotRoute() end
 ---@param callback LuaSceneStateChangedCallback
 ---@return LuaEventHandle handle @调用 handle:Unregister() 反注册
 function WinMgr.OnSceneStateChanged(callback) end
+
+---注册本会话唯一自动战斗处理器；新注册替换旧注册，不恢复被替换的处理器。
+---回调参数为 battleInfo、playerData；无有效回调、未接纳或回调异常时沿原流程停用自动模式。
+---回调内注销/替换从下次派发生效，本次仍使用已调用回调的返回值。
+---@param callback LuaAutoBattleCallback
+---@return LuaEventHandle handle @支持 Unregister/valid/active；模块内优先 self:onAutoBattleEvent
+function WinMgr.OnAutoBattleEvent(callback) end
 
 ---@param callback fun(focusWinId: integer, blurWinId: integer) @-1 表示无焦点窗口
 ---@return LuaEventHandle handle @调用 handle:Unregister() 反注册
