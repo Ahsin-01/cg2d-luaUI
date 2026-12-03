@@ -43,6 +43,7 @@
 ---@alias ModulePacketSendCallback fun(packetHeader: string, data: string, len: integer)
 ---@alias ModuleChatMessageCallback fun(text: string): integer|nil
 ---@alias ModuleKeyPressCallback fun()
+---@alias ModuleMouseWheelCallback fun(x: integer, y: integer, delta: integer): boolean|nil @x/y 为消息发生时的游戏坐标；delta 正上负下，常见一格 120；仅 true 拦截
 ---@alias ModuleBridgeCallback fun(msgHead: string, ...: string|number)
 
 ---@class GlobalEvent
@@ -348,6 +349,16 @@ function ModuleBase:OnKeyPress(vkMain, stateMask, callback) end
 ---@param callback ModuleKeyPressCallback
 ---@return LuaEventHandle handle
 function ModuleBase:OnKeyPress(vkMain, vkList, stateMask, callback) end
+
+---代理 WinMgr.OnMouseWheel；回调返回 true 拦截默认滚动，模块卸载时自动注销。
+---@param callback ModuleMouseWheelCallback
+---@return LuaEventHandle handle
+function ModuleBase:onMouseWheel(callback) end
+
+---onMouseWheel 的大写别名，沿用相同的事件托管。
+---@param callback ModuleMouseWheelCallback
+---@return LuaEventHandle handle
+function ModuleBase:OnMouseWheel(callback) end
 
 ---注册 Bridge 消息回调；模块卸载时自动反注册
 ---@param msgHead string @消息头

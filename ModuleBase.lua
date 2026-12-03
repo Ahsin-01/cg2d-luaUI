@@ -352,6 +352,16 @@ function ModuleBase:OnKeyPress(...)
     return self:onKeyPress(...)
 end
 
+---@param callback fun(x: integer, y: integer, delta: integer): boolean|nil @消息发生时的游戏坐标；返回 true 拦截
+function ModuleBase:onMouseWheel(callback)
+    return self:ownEvent(winmgr_fn('OnMouseWheel')(callback))
+end
+
+---@param callback fun(x: integer, y: integer, delta: integer): boolean|nil @消息发生时的游戏坐标；返回 true 拦截
+function ModuleBase:OnMouseWheel(callback)
+    return self:onMouseWheel(callback)
+end
+
 function ModuleBase:onBridge(msgHead, callback)
     return self:ownEvent(bridge_fn('On')(msgHead, callback))
 end

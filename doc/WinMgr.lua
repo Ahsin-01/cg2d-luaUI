@@ -111,6 +111,7 @@ function LuaEventHandle:Unregister() end
 ---@alias LuaPacketSendCallback fun(packetHeader: string, data: string, len: integer)
 ---@alias LuaPacketData string|integer
 ---@alias LuaKeyPressCallback fun()
+---@alias LuaMouseWheelCallback fun(x: integer, y: integer, delta: integer): boolean|nil @x/y 为消息发生时的游戏坐标；delta 正上负下，常见一格 120；仅 true 拦截
 ---@alias LuaSceneStateChangedCallback fun(sceneType: integer, sceneState: integer)
 
 ---@alias LuaVkList integer|integer[]
@@ -497,6 +498,12 @@ function WinMgr.OnKeyPress(vkMain, stateMask, callback) end
 ---@param callback LuaKeyPressCallback
 ---@return LuaEventHandle handle
 function WinMgr.OnKeyPress(vkMain, vkList, stateMask, callback) end
+
+---逐条接收所属前台会话的垂直滚轮；在默认滚动前按注册顺序调用。
+---仅返回布尔 true 才拦截该条并停止后续订阅；false/nil 或回调错误继续后续订阅和默认滚动。
+---@param callback LuaMouseWheelCallback
+---@return LuaEventHandle handle @调用 handle:Unregister() 注销
+function WinMgr.OnMouseWheel(callback) end
 
 ---@param fullPacket string @完整封包；未以 \n 结尾时自动补齐
 ---@return integer result
