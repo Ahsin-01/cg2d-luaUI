@@ -1,23 +1,25 @@
----@alias LuaBridgeValue string|number
----@alias LuaBridgeCallback fun(msgHead: string, ...: LuaBridgeValue)
+-- 本进程玩家会话之间通信；不同会话保持独立 Lua VM。
+-- 本接口不提供旧 Bridge.On/Bridge.Send。
 
----@class LuaBridgeHandle
----@field valid boolean @事件是否仍有效；false 表示已反注册
----@field active boolean @事件是否仍有效，同 valid
-
----@return boolean success @成功反注册返回 true；重复反注册返回 false
-function LuaBridgeHandle:Unregister() end
+---@alias LuaSessionMessageAtom string|number|boolean|nil
+---@alias LuaSessionMessageData LuaSessionMessageAtom|LuaSessionMessageAtom[]
+---@alias LuaSessionRecvCallback fun(sessionId: integer, data: LuaSessionMessageData) @sessionId 为发送方稳定 ID；返回值忽略
 
 ---@class BridgeModule
 Bridge = Bridge or {}
 
----注册 Bridge 消息回调，仅支持 luaUI 与自动战斗之间互通
----@param msgHead string @消息头
----@param callback LuaBridgeCallback @回调参数为 msgHead 和 Send 传入的 string/number 参数
----@return LuaBridgeHandle handle @调用 handle:Unregister() 反注册
-function Bridge.On(msgHead, callback) end
+---订阅本会话收到的消息，允许多次注册，按注册顺序分别调用。
+---每条消息快照订阅；注销立即生效，新订阅从下一条消息开始接收。
+---每个回调取得独立数组副本；单个回调异常记录后继续其他订阅。
+---@param callback LuaSessionRecvCallback
+---@return LuaEventHandle handle @支持 Unregister/valid/active；模块内优先 self:sessionOnRecv
+function Bridge.SessionOnRecv(callback) end
 
----发送 Bridge 消息，只投递到另一侧 luaState，不触发本侧回调
----@param msgHead string @消息头
----@param ... LuaBridgeValue @仅支持 string 或 number
-function Bridge.Send(msgHead, ...) end
+---发送给其他会话，在目标会话下次更新时派发，后台会话同样接收。
+---只复制原始字节和基础值；数组仅允许正整数键及基础值，允许中间空洞。
+---不推测末尾 nil 的长度，不复制元表，不支持嵌套 table/function/userdata/thread。
+---@param sessionId integer @目标稳定会话 ID，与 PlayerDataVal.sessionId 一致；不能是自身
+---@param data LuaSessionMessageData @发送时复制；nil 须显式传入
+---@return boolean queued @true 只代表入队，不代表接收方已处理
+---@return string|nil error @目标无效/未就绪/关闭中、自发自收或不支持的数据返回 false 和原因
+function Bridge.SessionSend(sessionId, data) end

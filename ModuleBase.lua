@@ -352,20 +352,42 @@ function ModuleBase:OnKeyPress(...)
     return self:onKeyPress(...)
 end
 
-function ModuleBase:onBridge(msgHead, callback)
-    return self:ownEvent(bridge_fn('On')(msgHead, callback))
+---@param callback fun(x: integer, y: integer, delta: integer): boolean|nil @消息发生时的游戏坐标；返回 true 拦截
+function ModuleBase:onMouseWheel(callback)
+    return self:ownEvent(winmgr_fn('OnMouseWheel')(callback))
 end
 
-function ModuleBase:OnBridge(msgHead, callback)
-    return self:onBridge(msgHead, callback)
+---@param callback fun(x: integer, y: integer, delta: integer): boolean|nil @消息发生时的游戏坐标；返回 true 拦截
+function ModuleBase:OnMouseWheel(callback)
+    return self:onMouseWheel(callback)
 end
 
-function ModuleBase:sendBridge(msgHead, ...)
-    return bridge_fn('Send')(msgHead, ...)
+---@param callback LuaAutoBattleCallback @本会话单处理器；新注册替换旧注册，模块卸载自动注销
+function ModuleBase:onAutoBattleEvent(callback)
+    return self:ownEvent(winmgr_fn('OnAutoBattleEvent')(callback))
 end
 
-function ModuleBase:SendBridge(msgHead, ...)
-    return self:sendBridge(msgHead, ...)
+---@param callback LuaAutoBattleCallback
+function ModuleBase:OnAutoBattleEvent(callback)
+    return self:onAutoBattleEvent(callback)
+end
+
+---@param callback LuaSessionRecvCallback
+function ModuleBase:sessionOnRecv(callback)
+    return self:ownEvent(bridge_fn('SessionOnRecv')(callback))
+end
+
+---@param callback LuaSessionRecvCallback
+function ModuleBase:SessionOnRecv(callback)
+    return self:sessionOnRecv(callback)
+end
+
+function ModuleBase:sessionSend(sessionId, data)
+    return bridge_fn('SessionSend')(sessionId, data)
+end
+
+function ModuleBase:SessionSend(sessionId, data)
+    return self:sessionSend(sessionId, data)
 end
 
 function ModuleBase:sendPacket(...)
