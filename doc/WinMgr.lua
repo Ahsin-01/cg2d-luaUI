@@ -1,119 +1,119 @@
--- µ±Ç°¿Í»§¶Ë Lua UI ÉùÃ÷£¬2026-10-22£»½ö¹©ËµÃ÷ºÍ²¹È«£¬²»×÷ÎªÔËĞĞÈë¿Ú¡£
--- LuaWindow/LuaControl ¾ùÎª°´ ID ÁÙÊ±½âÎöµÄÒıÓÃ£¬GC ²»¹Ø±Õ´°¿Ú»òÉ¾³ıÔªËØ¡£
--- Í¬´°¿Ú ID ÖØ¿ª¡¢Í¬ÔªËØ ID ÖØ½¨ºó£¬¾ÉÒıÓÃ»áÖØĞÂÃüÖĞĞÂ¶ÔÏó¡£
--- Î´ÖªÀ©Õ¹ÊôĞÔ½öÖ§³Ö string / int32£»²»Ö§³Ö nil¡¢boolean¡¢table¡¢function »ò userdata¡£
--- ÄÚÖÃ»Øµ÷½ÓÊÜ function / nil£»ÓÃ¶ÔÏó.onXXX = nil Çå³ı£¬Set({onXXX=nil}) ÎŞ·¨´«µİ¸Ã×Ö¶Î¡£
+-- å½“å‰å®¢æˆ·ç«¯ Lua UI å£°æ˜ï¼Œ2026-10-22ï¼›ä»…ä¾›è¯´æ˜å’Œè¡¥å…¨ï¼Œä¸ä½œä¸ºè¿è¡Œå…¥å£ã€‚
+-- LuaWindow/LuaControl å‡ä¸ºæŒ‰ ID ä¸´æ—¶è§£æçš„å¼•ç”¨ï¼ŒGC ä¸å…³é—­çª—å£æˆ–åˆ é™¤å…ƒç´ ã€‚
+-- åŒçª—å£ ID é‡å¼€ã€åŒå…ƒç´  ID é‡å»ºåï¼Œæ—§å¼•ç”¨ä¼šé‡æ–°å‘½ä¸­æ–°å¯¹è±¡ã€‚
+-- æœªçŸ¥æ‰©å±•å±æ€§ä»…æ”¯æŒ string / int32ï¼›ä¸æ”¯æŒ nilã€booleanã€tableã€function æˆ– userdataã€‚
+-- å†…ç½®å›è°ƒæ¥å— function / nilï¼›ç”¨å¯¹è±¡.onXXX = nil æ¸…é™¤ï¼ŒSet({onXXX=nil}) æ— æ³•ä¼ é€’è¯¥å­—æ®µã€‚
 
----@alias LuaElementIdParam integer|string|nil @ÕûÊı·¶Î§ 0..4294967295£»×Ö·û´®Ö»ÔÊĞí¿Õ×Ö·û´®
----@alias LuaElementType integer @Ô­Éú WindowElementType ±àºÅ£¬Óë CONST.UIControl.TYPE ¶ÔÓ¦ÏîÒ»ÖÂ£¬¼û README.md
+---@alias LuaElementIdParam integer|string|nil @æ•´æ•°èŒƒå›´ 0..4294967295ï¼›å­—ç¬¦ä¸²åªå…è®¸ç©ºå­—ç¬¦ä¸²
+---@alias LuaElementType integer @åŸç”Ÿ WindowElementType ç¼–å·ï¼Œä¸ CONST.UIControl.TYPE å¯¹åº”é¡¹ä¸€è‡´ï¼Œè§ README.md
 
 ---@class LuaElementCollection
----@field [integer] LuaControl|nil @°´ elementId ²éÕÒ£¬²»ÊÇÁ¬ĞøÊı×é£»È±Ê§·µ»Ø nil
--- #window.elements Óë window.count ¾ùÎªÈ«²¿ÓĞĞ§ÔªËØÊı£¬°üº¬ÈİÆ÷×ÓËï£»²»Ö§³Ö pairs/ipairs Ã¶¾Ù¡£
+---@field [integer] LuaControl|nil @æŒ‰ elementId æŸ¥æ‰¾ï¼Œä¸æ˜¯è¿ç»­æ•°ç»„ï¼›ç¼ºå¤±è¿”å› nil
+-- #window.elements ä¸ window.count å‡ä¸ºå…¨éƒ¨æœ‰æ•ˆå…ƒç´ æ•°ï¼ŒåŒ…å«å®¹å™¨å­å­™ï¼›ä¸æ”¯æŒ pairs/ipairs æšä¸¾ã€‚
 
 ---@class LuaWindow
----@field valid boolean @´°¿ÚÒıÓÃÊÇ·ñÈÔÓĞĞ§
----@field id integer @´°¿Ú ID
----@field winId integer @´°¿Ú ID£¬Í¬ id
----@field sessionId integer|nil @Ö»¶Á£»ËùÊô»á»°µÄÎÈ¶¨ ID£¬¿É´«¸ø Player.GetBySessionId£»´°¿ÚÊ§Ğ§Ê±Îª nil
----@field state integer @Ö»¶Á´°¿Ú×´Ì¬
----@field category integer @´°¿ÚÀà±ğ£¬°´ÓĞ·ûºÅ 8 Î»±£´æ£»Ö§³Ö¶ÁÈ¡¡¢Set ºÍÖ±½Ó¸³Öµ
----@field visible boolean @´°¿ÚÊÇ·ñ¿É¼û
----@field count integer @Ö»¶Á£»È«²¿ÓĞĞ§ÔªËØÊıÁ¿£¬°üº¬ÈİÆ÷×ÓËï
----@field elements LuaElementCollection @Ö»¶Á¼¯ºÏÒıÓÃ£»Í¨¹ı elements[elementId] ·ÃÎÊ¿Ø¼ş
+---@field valid boolean @çª—å£å¼•ç”¨æ˜¯å¦ä»æœ‰æ•ˆ
+---@field id integer @çª—å£ ID
+---@field winId integer @çª—å£ IDï¼ŒåŒ id
+---@field sessionId integer|nil @åªè¯»ï¼›æ‰€å±ä¼šè¯çš„ç¨³å®š IDï¼Œå¯ä¼ ç»™ Player.GetBySessionIdï¼›çª—å£å¤±æ•ˆæ—¶ä¸º nil
+---@field state integer @åªè¯»çª—å£çŠ¶æ€
+---@field category integer @çª—å£ç±»åˆ«ï¼ŒæŒ‰æœ‰ç¬¦å· 8 ä½ä¿å­˜ï¼›æ”¯æŒè¯»å–ã€Set å’Œç›´æ¥èµ‹å€¼
+---@field visible boolean @çª—å£æ˜¯å¦å¯è§
+---@field count integer @åªè¯»ï¼›å…¨éƒ¨æœ‰æ•ˆå…ƒç´ æ•°é‡ï¼ŒåŒ…å«å®¹å™¨å­å­™
+---@field elements LuaElementCollection @åªè¯»é›†åˆå¼•ç”¨ï¼›é€šè¿‡ elements[elementId] è®¿é—®æ§ä»¶
 ---@field x integer
 ---@field y integer
 ---@field width integer
 ---@field height integer
 ---@field layer integer
----@field dragMove integer @À©Õ¹´°¿ÚÉèÖÃÎª 1 Ê±ÔÊĞí¿Õ°×ÇøÓò×ó¼üÍÏ¶¯£»Ô­Éú´°¿Ú²»ÆôÓÃ´ËÍÏ¶¯»úÖÆ
+---@field dragMove integer @æ‰©å±•çª—å£è®¾ç½®ä¸º 1 æ—¶å…è®¸ç©ºç™½åŒºåŸŸå·¦é”®æ‹–åŠ¨ï¼›åŸç”Ÿçª—å£ä¸å¯ç”¨æ­¤æ‹–åŠ¨æœºåˆ¶
 ---@field onUpdate LuaWindowCallback|nil
 ---@field onDraw LuaWindowCallback|nil
 ---@field onEvent LuaWindowEvent|nil
----@field update LuaWindowCallback|nil @onUpdate ±ğÃû
----@field draw LuaWindowCallback|nil @onDraw ±ğÃû
+---@field update LuaWindowCallback|nil @onUpdate åˆ«å
+---@field draw LuaWindowCallback|nil @onDraw åˆ«å
 
 ---@class LuaControl
----@field valid boolean @¿Ø¼şÒıÓÃÊÇ·ñÈÔÓĞĞ§
----@field elementId integer|nil @Ö»¶Á£»ÎÈ¶¨ÔªËØ ID£¬Ê§Ğ§Ê±·µ»Ø nil
----@field id integer|nil @Ö»¶Á£»elementId ±ğÃû£¬²»ÊÇÊı×éÏÂ±ê»òÍ¼ºÅ
----@field controlId integer|nil @Ö»¶Á£»elementId ±ğÃû
----@field seqNo integer @ÅÅĞòÖ÷¼ü£»Ğ¡ÖµÏÈ´¦Àí£¬Í¬Öµ°´ elementId£»¸³Öµ×Ô¶¯Í¨ÖªÖØÅÅ
----@field name string @ÔªËØÃû³Æ
+---@field valid boolean @æ§ä»¶å¼•ç”¨æ˜¯å¦ä»æœ‰æ•ˆ
+---@field elementId integer|nil @åªè¯»ï¼›ç¨³å®šå…ƒç´  IDï¼Œå¤±æ•ˆæ—¶è¿”å› nil
+---@field id integer|nil @åªè¯»ï¼›elementId åˆ«åï¼Œä¸æ˜¯æ•°ç»„ä¸‹æ ‡æˆ–å›¾å·
+---@field controlId integer|nil @åªè¯»ï¼›elementId åˆ«å
+---@field seqNo integer @æ’åºä¸»é”®ï¼›å°å€¼å…ˆå¤„ç†ï¼ŒåŒå€¼æŒ‰ elementIdï¼›èµ‹å€¼è‡ªåŠ¨é€šçŸ¥é‡æ’
+---@field name string @å…ƒç´ åç§°
 ---@field x integer
 ---@field y integer
 ---@field width integer
 ---@field height integer
 ---@field visible boolean
----@field type LuaElementType @Ö»¶Á£»Ô­ÉúÔªËØÀàĞÍ±àºÅ
----@field mouseState integer @Ö»¶ÁÊó±ê×´Ì¬£¬¼û CONST.UIControl.MOUSE_STATE
----@field hitable boolean @ÔªËØÊÇ·ñÏìÓ¦ÃüÖĞ
----@field parentId integer @Ö»¶Á¸¸ ScrollView µÄ elementId£»0 ±íÊ¾Ö±Êô´°¿Ú
----@field image integer|string|nil @Í¼Æ¬¿Ø¼ş·µ»ØÍ¼ºÅ£¬PNG Í¼Æ¬¿Ø¼ş·µ»ØÂ·¾¶
----@field imageHover integer|string|nil @Í¼Æ¬¿Ø¼şÎªÍ¼ºÅ£¬PNG Í¼Æ¬ÎªÂ·¾¶
----@field imagePress integer|string|nil @Í¼Æ¬¿Ø¼şÎªÍ¼ºÅ£¬PNG Í¼Æ¬ÎªÂ·¾¶
----@field imageRect LuaPngRect|nil @½ö PNG Í¼Æ¬¿Ø¼ş
----@field imageHoverRect LuaPngRect|nil @½ö PNG Í¼Æ¬¿Ø¼ş
----@field imagePressRect LuaPngRect|nil @½ö PNG Í¼Æ¬¿Ø¼ş
----@field color integer|nil @Í¼ĞÎ/PNG Îª ARGB£»ÎÄ±¾/ÊäÈë¿òÎªµ÷É«°åÑÕÉ«£¬È¡µÍ 8 Î»
----@field font integer|nil @ÎÄ±¾/ÊäÈë¿ò×ÖÌå ID£»ÕÒ²»µ½Ê±Ê¹ÓÃ 0 ºÅ×ÖÌå
----@field fontType integer|nil @font ±ğÃû
----@field text string|nil @ÎÄ±¾»òÊäÈë¿ò¿Ø¼ş
----@field align integer|nil @AddTextÎÄ±¾¿òË®Æ½¶ÔÆë£º0×ó¡¢1ÖĞ¡¢2ÓÒ£»¿É¶ÁĞ´£¬Ô­ÉúÃªµãÎÄ±¾²»Ö§³ÖÉèÖÃ
----@field maxLength integer|nil @½öÊäÈë¿ò¿Ø¼ş
----@field animeNo integer|nil @½ö¶¯»­¿Ø¼ş
----@field action integer|nil @½ö¶¯»­¿Ø¼ş
----@field dir integer|nil @½ö¶¯»­¿Ø¼ş
----@field revertPlay integer|nil @½ö¶¯»­¿Ø¼ş
----@field scrollY integer|nil @½ö ScrollView£»µ±Ç°´¹Ö±¹ö¶¯Æ«ÒÆ
----@field contentHeight integer|nil @½ö ScrollView£»ÄÚÈİ¸ß¶È
----@field maxScrollY integer|nil @½ö ScrollView£»×î´ó´¹Ö±¹ö¶¯Æ«ÒÆ
----@field barWidth integer|nil @½ö ScrollView£»¹ö¶¯Ìõ¿í¶È
----@field scrollStep integer|nil @½ö ScrollView£»×îĞ¡¹ö¶¯µ¥Î»
----@field mapX integer|nil @½öµØÍ¼¿Ø¼ş£»ÖĞĞÄµØÍ¼ X
----@field mapY integer|nil @½öµØÍ¼¿Ø¼ş£»ÖĞĞÄµØÍ¼ Y
----@field mapId integer|nil @½öµØÍ¼¿Ø¼ş£»µØÍ¼ ID
----@field floor integer|nil @½öµØÍ¼¿Ø¼ş£»Â¥²ã
----@field mapWidth integer|nil @½öµØÍ¼¿Ø¼ş£»ÒÑ¼ÓÔØµØÍ¼¿í¶È
----@field mapHeight integer|nil @½öµØÍ¼¿Ø¼ş£»ÒÑ¼ÓÔØµØÍ¼¸ß¶È
----@field mouseX integer|nil @½öµØÍ¼¿Ø¼ş£»µ±Ç°Êó±êËùÔÚµØÍ¼ X
----@field mouseY integer|nil @½öµØÍ¼¿Ø¼ş£»µ±Ç°Êó±êËùÔÚµØÍ¼ Y
----@field clickX integer|nil @½öµØÍ¼¿Ø¼ş£»×î½üÒ»´Îµã»÷µØÍ¼ X
----@field clickY integer|nil @½öµØÍ¼¿Ø¼ş£»×î½üÒ»´Îµã»÷µØÍ¼ Y
----@field lastClickX integer|nil @clickX ±ğÃû
----@field lastClickY integer|nil @clickY ±ğÃû
+---@field type LuaElementType @åªè¯»ï¼›åŸç”Ÿå…ƒç´ ç±»å‹ç¼–å·
+---@field mouseState integer @åªè¯»é¼ æ ‡çŠ¶æ€ï¼Œè§ CONST.UIControl.MOUSE_STATE
+---@field hitable boolean @å…ƒç´ æ˜¯å¦å“åº”å‘½ä¸­
+---@field parentId integer @åªè¯»çˆ¶ ScrollView çš„ elementIdï¼›0 è¡¨ç¤ºç›´å±çª—å£
+---@field image integer|string|nil @å›¾ç‰‡æ§ä»¶è¿”å›å›¾å·ï¼ŒPNG å›¾ç‰‡æ§ä»¶è¿”å›è·¯å¾„
+---@field imageHover integer|string|nil @å›¾ç‰‡æ§ä»¶ä¸ºå›¾å·ï¼ŒPNG å›¾ç‰‡ä¸ºè·¯å¾„
+---@field imagePress integer|string|nil @å›¾ç‰‡æ§ä»¶ä¸ºå›¾å·ï¼ŒPNG å›¾ç‰‡ä¸ºè·¯å¾„
+---@field imageRect LuaPngRect|nil @ä»… PNG å›¾ç‰‡æ§ä»¶
+---@field imageHoverRect LuaPngRect|nil @ä»… PNG å›¾ç‰‡æ§ä»¶
+---@field imagePressRect LuaPngRect|nil @ä»… PNG å›¾ç‰‡æ§ä»¶
+---@field color integer|nil @å›¾å½¢/PNG ä¸º ARGBï¼›æ–‡æœ¬/è¾“å…¥æ¡†ä¸ºè°ƒè‰²æ¿é¢œè‰²ï¼Œå–ä½ 8 ä½
+---@field font integer|nil @æ–‡æœ¬/è¾“å…¥æ¡†å­—ä½“ IDï¼›æ‰¾ä¸åˆ°æ—¶ä½¿ç”¨ 0 å·å­—ä½“
+---@field fontType integer|nil @font åˆ«å
+---@field text string|nil @æ–‡æœ¬æˆ–è¾“å…¥æ¡†æ§ä»¶
+---@field align integer|nil @AddTextæ–‡æœ¬æ¡†æ°´å¹³å¯¹é½ï¼š0å·¦ã€1ä¸­ã€2å³ï¼›å¯è¯»å†™ï¼ŒåŸç”Ÿé”šç‚¹æ–‡æœ¬ä¸æ”¯æŒè®¾ç½®
+---@field maxLength integer|nil @ä»…è¾“å…¥æ¡†æ§ä»¶
+---@field animeNo integer|nil @ä»…åŠ¨ç”»æ§ä»¶
+---@field action integer|nil @ä»…åŠ¨ç”»æ§ä»¶
+---@field dir integer|nil @ä»…åŠ¨ç”»æ§ä»¶
+---@field revertPlay integer|nil @ä»…åŠ¨ç”»æ§ä»¶
+---@field scrollY integer|nil @ä»… ScrollViewï¼›å½“å‰å‚ç›´æ»šåŠ¨åç§»
+---@field contentHeight integer|nil @ä»… ScrollViewï¼›å†…å®¹é«˜åº¦
+---@field maxScrollY integer|nil @ä»… ScrollViewï¼›æœ€å¤§å‚ç›´æ»šåŠ¨åç§»
+---@field barWidth integer|nil @ä»… ScrollViewï¼›æ»šåŠ¨æ¡å®½åº¦
+---@field scrollStep integer|nil @ä»… ScrollViewï¼›æœ€å°æ»šåŠ¨å•ä½
+---@field mapX integer|nil @ä»…åœ°å›¾æ§ä»¶ï¼›ä¸­å¿ƒåœ°å›¾ X
+---@field mapY integer|nil @ä»…åœ°å›¾æ§ä»¶ï¼›ä¸­å¿ƒåœ°å›¾ Y
+---@field mapId integer|nil @ä»…åœ°å›¾æ§ä»¶ï¼›åœ°å›¾ ID
+---@field floor integer|nil @ä»…åœ°å›¾æ§ä»¶ï¼›æ¥¼å±‚
+---@field mapWidth integer|nil @ä»…åœ°å›¾æ§ä»¶ï¼›å·²åŠ è½½åœ°å›¾å®½åº¦
+---@field mapHeight integer|nil @ä»…åœ°å›¾æ§ä»¶ï¼›å·²åŠ è½½åœ°å›¾é«˜åº¦
+---@field mouseX integer|nil @ä»…åœ°å›¾æ§ä»¶ï¼›å½“å‰é¼ æ ‡æ‰€åœ¨åœ°å›¾ X
+---@field mouseY integer|nil @ä»…åœ°å›¾æ§ä»¶ï¼›å½“å‰é¼ æ ‡æ‰€åœ¨åœ°å›¾ Y
+---@field clickX integer|nil @ä»…åœ°å›¾æ§ä»¶ï¼›æœ€è¿‘ä¸€æ¬¡ç‚¹å‡»åœ°å›¾ X
+---@field clickY integer|nil @ä»…åœ°å›¾æ§ä»¶ï¼›æœ€è¿‘ä¸€æ¬¡ç‚¹å‡»åœ°å›¾ Y
+---@field lastClickX integer|nil @clickX åˆ«å
+---@field lastClickY integer|nil @clickY åˆ«å
 ---@field onUpdate LuaControlCallback|nil
 ---@field onDraw LuaControlCallback|nil
 ---@field onEvent LuaUIEvent|nil
----@field onClick LuaUIEvent|nil @×ó¼ü°´ÏÂÊ±´¥·¢£¬²»ÊÇËÉ¿ªÊ±´¥·¢
+---@field onClick LuaUIEvent|nil @å·¦é”®æŒ‰ä¸‹æ—¶è§¦å‘ï¼Œä¸æ˜¯æ¾å¼€æ—¶è§¦å‘
 ---@field onPress LuaUIEvent|nil
 ---@field onHover LuaUIEvent|nil
 ---@field onLeave LuaUIEvent|nil
----@field onDrag LuaUIEvent|nil @ÍÏ¶¯ÒÆ¶¯ÆÚ¼ä´¥·¢£¬Î»ÖÃ´Ó CONST.Mouse ¶ÁÈ¡
----@field onDrop LuaUIEvent|nil @ÍÏ¶¯½áÊøÊ±´¥·¢
----@field onChange LuaUITextEvent|nil @ÊäÈë¿òÎÄ±¾±ä»¯
----@field onEnter LuaUITextEvent|nil @ÊäÈë¿ò»Ø³µ
+---@field onDrag LuaUIEvent|nil @æ‹–åŠ¨ç§»åŠ¨æœŸé—´è§¦å‘ï¼Œä½ç½®ä» CONST.Mouse è¯»å–
+---@field onDrop LuaUIEvent|nil @æ‹–åŠ¨ç»“æŸæ—¶è§¦å‘
+---@field onChange LuaUITextEvent|nil @è¾“å…¥æ¡†æ–‡æœ¬å˜åŒ–
+---@field onEnter LuaUITextEvent|nil @è¾“å…¥æ¡†å›è½¦
 
 ---@class LuaEventHandle
----@field valid boolean @ÊÂ¼şÊÇ·ñÈÔÓĞĞ§£»false ±íÊ¾ÒÑ·´×¢²á
----@field active boolean @ÊÂ¼şÊÇ·ñÈÔÓĞĞ§£¬Í¬ valid
+---@field valid boolean @äº‹ä»¶æ˜¯å¦ä»æœ‰æ•ˆï¼›false è¡¨ç¤ºå·²åæ³¨å†Œ
+---@field active boolean @äº‹ä»¶æ˜¯å¦ä»æœ‰æ•ˆï¼ŒåŒ valid
 
----@return boolean success @³É¹¦·´×¢²á·µ»Ø true£»ÖØ¸´·´×¢²á·µ»Ø false
+---@return boolean success @æˆåŠŸåæ³¨å†Œè¿”å› trueï¼›é‡å¤åæ³¨å†Œè¿”å› false
 function LuaEventHandle:Unregister() end
 
 
----@alias LuaUIEvent fun(control: LuaControl, flags: integer): boolean|nil @flags Îª CONST.MouseFlags Î»×éºÏ£»true Ïû·ÑÊÂ¼ş
+---@alias LuaUIEvent fun(control: LuaControl, flags: integer): boolean|nil @flags ä¸º CONST.MouseFlags ä½ç»„åˆï¼›true æ¶ˆè´¹äº‹ä»¶
 ---@alias LuaUITextEvent fun(control: LuaControl, text: string): boolean|nil
----@alias LuaControlCallback fun(control: LuaControl) @Ö¡»Øµ÷£¬·µ»ØÖµºöÂÔ
----@alias LuaWindowCallback fun(window: LuaWindow) @Ö¡»Øµ÷£¬·µ»ØÖµºöÂÔ
+---@alias LuaControlCallback fun(control: LuaControl) @å¸§å›è°ƒï¼Œè¿”å›å€¼å¿½ç•¥
+---@alias LuaWindowCallback fun(window: LuaWindow) @å¸§å›è°ƒï¼Œè¿”å›å€¼å¿½ç•¥
 ---@alias LuaWindowEvent fun(window: LuaWindow, elementId: integer, flags: integer): boolean|nil
 ---@alias LuaWindowOpenCallback fun(winId: integer)
 ---@alias LuaPacketRecvCallback fun(packetHeader: string, params: string[])
 ---@alias LuaPacketSendCallback fun(packetHeader: string, data: string, len: integer)
 ---@alias LuaPacketData string|integer
 ---@alias LuaKeyPressCallback fun()
----@alias LuaMouseWheelCallback fun(x: integer, y: integer, delta: integer): boolean|nil @x/y ÎªÏûÏ¢·¢ÉúÊ±µÄÓÎÏ·×ø±ê£»delta ÕıÉÏ¸ºÏÂ£¬³£¼ûÒ»¸ñ 120£»½ö true À¹½Ø
----@alias LuaSceneStateChangedCallback fun(sceneType: integer, sceneState: integer, sessionId: integer) @½öËùÊô»á»°µÄÊÂ¼ş£»sessionId ¿É´«¸ø Player.GetBySessionId
+---@alias LuaMouseWheelCallback fun(x: integer, y: integer, delta: integer): boolean|nil @x/y ä¸ºæ¶ˆæ¯å‘ç”Ÿæ—¶çš„æ¸¸æˆåæ ‡ï¼›delta æ­£ä¸Šè´Ÿä¸‹ï¼Œå¸¸è§ä¸€æ ¼ 120ï¼›ä»… true æ‹¦æˆª
+---@alias LuaSceneStateChangedCallback fun(sceneType: integer, sceneState: integer, sessionId: integer) @ä»…æ‰€å±ä¼šè¯çš„äº‹ä»¶ï¼›sessionId å¯ä¼ ç»™ Player.GetBySessionId
 
 ---@class LuaAutoBattleEntry
 ---@field battlePos integer
@@ -134,7 +134,7 @@ function LuaEventHandle:Unregister() end
 ---@field isDrug boolean
 ---@field isConfusion boolean
 ---@field isForget boolean
--- Õ½¶·µ¥Î»°´ËùÊô»á»°ÊµÊ±¶ÁÈ¡£»¿Õ²Û»òµ¥Î»Ê§Ğ§Ê±×Ö¶ÎÎª nil¡£
+-- æˆ˜æ–—å•ä½æŒ‰æ‰€å±ä¼šè¯å®æ—¶è¯»å–ï¼›ç©ºæ§½æˆ–å•ä½å¤±æ•ˆæ—¶å­—æ®µä¸º nilã€‚
 
 ---@class LuaAutoBattleAction
 ---@field type integer
@@ -148,8 +148,8 @@ function LuaEventHandle:Unregister() end
 ---@field battleType integer
 ---@field battleField integer
 ---@field partyCount integer
----@field lastAction LuaAutoBattleAction[]|nil @¼ò»¯Ä£Ê½µÄÁ½ÌõÒÑÂ¼¶¯×÷
----@field entryList LuaAutoBattleEntry[] @20 ¸ö²ÛÎ»£»Lua Êı×é´Ó 1 ÆğËã£¬¶¯×÷Ä¿±ê±£ÁôÔ­±àºÅ
+---@field lastAction LuaAutoBattleAction[]|nil @ç®€åŒ–æ¨¡å¼çš„ä¸¤æ¡å·²å½•åŠ¨ä½œ
+---@field entryList LuaAutoBattleEntry[] @20 ä¸ªæ§½ä½ï¼›Lua æ•°ç»„ä» 1 èµ·ç®—ï¼ŒåŠ¨ä½œç›®æ ‡ä¿ç•™åŸç¼–å·
 ---@field CHK_TYPE_SIMPLE boolean
 ---@field CHK_TYPE_LUA boolean
 ---@field CHK_REC_ITEM boolean
@@ -163,40 +163,40 @@ function LuaEventHandle:Unregister() end
 ---@field CHK_TARGET_LAST boolean
 ---@field CHK_SKILL_LV_AUTO boolean
 ---@field CHK_SKILL_LV_LAST boolean
----@field SendAction fun(actionType: integer, param1?: integer, param2?: integer, param3?: integer): boolean @µãºÅµ÷ÓÃ£»¶¯×÷±àºÅºÍ²ÎÊıÑØÔ­×Ô¶¯Õ½¶·ºÏÍ¬
+---@field SendAction fun(actionType: integer, param1?: integer, param2?: integer, param3?: integer): boolean @ç‚¹å·è°ƒç”¨ï¼›åŠ¨ä½œç¼–å·å’Œå‚æ•°æ²¿åŸè‡ªåŠ¨æˆ˜æ–—åˆåŒ
 
----@alias LuaAutoBattleCallback fun(battleInfo: LuaAutoBattleInfo, playerData: PlayerDataVal): integer|nil @ÊıÖµ 1 ±íÊ¾½ÓÄÉ£¬0/nil ±íÊ¾Î´´¦Àí£»²¼¶û true ²»±íÊ¾½ÓÄÉ
+---@alias LuaAutoBattleCallback fun(battleInfo: LuaAutoBattleInfo, playerData: PlayerDataVal): integer|nil @æ•°å€¼ 1 è¡¨ç¤ºæ¥çº³ï¼Œ0/nil è¡¨ç¤ºæœªå¤„ç†ï¼›å¸ƒå°” true ä¸è¡¨ç¤ºæ¥çº³
 
 ---@alias LuaVkList integer|integer[]
 
 ---@class LuaWindowParam
----@field id integer @±ØĞë´óÓÚ 100
+---@field id integer @å¿…é¡»å¤§äº 100
 ---@field x integer
 ---@field y integer
 ---@field width integer
 ---@field height integer
----@field layer integer|nil @ĞÂ½¨Ä¬ÈÏ 4£»¸´ÓÃ´°¿ÚÊ±¿É¸üĞÂ
----@field category integer|nil @ĞÂ½¨À©Õ¹´°¿ÚÄ¬ÈÏ 0£»¸´ÓÃÊ±Î´Ìî±£³ÖÔ­Öµ£¬°´ÓĞ·ûºÅ 8 Î»±£´æ
----@field visible boolean|nil @Ä¬ÈÏ true£»false Ê±´´½¨Òş²Ø´°¿Ú
----@field dragMove integer|nil @Ä¬ÈÏ 0£»1 Ê±ÔÊĞí´°¿Ú¿Õ°×ÇøÓò×ó¼üÍÏ¶¯
+---@field layer integer|nil @æ–°å»ºé»˜è®¤ 4ï¼›å¤ç”¨çª—å£æ—¶å¯æ›´æ–°
+---@field category integer|nil @æ–°å»ºæ‰©å±•çª—å£é»˜è®¤ 0ï¼›å¤ç”¨æ—¶æœªå¡«ä¿æŒåŸå€¼ï¼ŒæŒ‰æœ‰ç¬¦å· 8 ä½ä¿å­˜
+---@field visible boolean|nil @é»˜è®¤ trueï¼›false æ—¶åˆ›å»ºéšè—çª—å£
+---@field dragMove integer|nil @é»˜è®¤ 0ï¼›1 æ—¶å…è®¸çª—å£ç©ºç™½åŒºåŸŸå·¦é”®æ‹–åŠ¨
 ---@field update LuaWindowCallback|nil
 ---@field draw LuaWindowCallback|nil
----@field onUpdate LuaWindowCallback|nil @Óë update ÏàÍ¬£¬²»ÒªÍ¬Ê±Ö¸¶¨Á½¸ö±ğÃû
----@field onDraw LuaWindowCallback|nil @Óë draw ÏàÍ¬£¬²»ÒªÍ¬Ê±Ö¸¶¨Á½¸ö±ğÃû
+---@field onUpdate LuaWindowCallback|nil @ä¸ update ç›¸åŒï¼Œä¸è¦åŒæ—¶æŒ‡å®šä¸¤ä¸ªåˆ«å
+---@field onDraw LuaWindowCallback|nil @ä¸ draw ç›¸åŒï¼Œä¸è¦åŒæ—¶æŒ‡å®šä¸¤ä¸ªåˆ«å
 ---@field onEvent LuaWindowEvent|nil
 
 ---@class LuaControlBaseParam
----@field elementId LuaElementIdParam @²»Ìî/nil/0/¿Õ×Ö·û´®×Ô¶¯´ÓÈ«¾Ö 10000 Æğ·ÖÅä£»ÕıÕûÊıÏÔÊ½Ö¸¶¨£¬ÖØ¸´±¨´í
----@field seqNo integer|nil @int32ÅÅĞòÖ÷¼ü£»Ä¬ÈÏµ±Ç°´°¿Ú×îĞ¡Öµ¼õ1£¬¿Õ´°¿ÚÎª0£¬ºóÌí¼ÓÕßÔÚÇ°£»±éÀúÖĞĞ´Èë»á±¨´í
+---@field elementId LuaElementIdParam @ä¸å¡«/nil/0/ç©ºå­—ç¬¦ä¸²è‡ªåŠ¨ä»å…¨å±€ 10000 èµ·åˆ†é…ï¼›æ­£æ•´æ•°æ˜¾å¼æŒ‡å®šï¼Œé‡å¤æŠ¥é”™
+---@field seqNo integer|nil @int32æ’åºä¸»é”®ï¼›é»˜è®¤å½“å‰çª—å£æœ€å°å€¼å‡1ï¼Œç©ºçª—å£ä¸º0ï¼Œåæ·»åŠ è€…åœ¨å‰ï¼›éå†ä¸­å†™å…¥ä¼šæŠ¥é”™
 ---@field name string|nil
----@field x integer|nil @Ä¬ÈÏ 0
----@field y integer|nil @Ä¬ÈÏ 0
----@field width integer|nil @Ä¬ÈÏ 0
----@field height integer|nil @Ä¬ÈÏ 0
----@field visible boolean|nil @Ä¬ÈÏ true£»false Ê±²»»æÖÆ¡¢²»ÏìÓ¦ process
----@field hitable boolean|nil @Í¼Æ¬/PNG/¶¯»­/ÊäÈë¿ò/¹ö¶¯ÈİÆ÷/µØÍ¼Ä¬ÈÏ true£¬ÎÄ±¾/»­²¼Ä¬ÈÏ false
----@field parent LuaControl|nil @¸¸ ScrollView£»Î´ÌîÔòÖ±Êô´°¿Ú
----@field parentId integer|nil @¸¸ ScrollView ¿Ø¼ş ID£»parent ÓÅÏÈ
+---@field x integer|nil @é»˜è®¤ 0
+---@field y integer|nil @é»˜è®¤ 0
+---@field width integer|nil @é»˜è®¤ 0
+---@field height integer|nil @é»˜è®¤ 0
+---@field visible boolean|nil @é»˜è®¤ trueï¼›false æ—¶ä¸ç»˜åˆ¶ã€ä¸å“åº” process
+---@field hitable boolean|nil @å›¾ç‰‡/PNG/åŠ¨ç”»/è¾“å…¥æ¡†/æ»šåŠ¨å®¹å™¨/åœ°å›¾é»˜è®¤ trueï¼Œæ–‡æœ¬/ç”»å¸ƒé»˜è®¤ false
+---@field parent LuaControl|nil @çˆ¶ ScrollViewï¼›æœªå¡«åˆ™ç›´å±çª—å£
+---@field parentId integer|nil @çˆ¶ ScrollView æ§ä»¶ IDï¼›parent ä¼˜å…ˆ
 ---@field onUpdate LuaControlCallback|nil
 ---@field onDraw LuaControlCallback|nil
 ---@field onEvent LuaUIEvent|nil
@@ -208,19 +208,19 @@ function LuaEventHandle:Unregister() end
 ---@field onDrop LuaUIEvent|nil
 
 ---@class LuaImageParam: LuaControlBaseParam
----@field image integer|nil @Í¼ºÅ£»Î´ÌîÊ±¶Á id£¬Ä¬ÈÏ -1
----@field id integer|nil @½ö´´½¨Í¼Æ¬Ê±×÷Îª image ¼æÈİ±ğÃû£»ÔªËØÉí·İÇëÓÃ elementId
----@field imageHover integer|nil @Ä¬ÈÏ image
----@field imagePress integer|nil @Ä¬ÈÏ image
----@field color integer|nil @Ä¬ÈÏ 0xffffffff
+---@field image integer|nil @å›¾å·ï¼›æœªå¡«æ—¶è¯» idï¼Œé»˜è®¤ -1
+---@field id integer|nil @ä»…åˆ›å»ºå›¾ç‰‡æ—¶ä½œä¸º image å…¼å®¹åˆ«åï¼›å…ƒç´ èº«ä»½è¯·ç”¨ elementId
+---@field imageHover integer|nil @é»˜è®¤ image
+---@field imagePress integer|nil @é»˜è®¤ image
+---@field color integer|nil @é»˜è®¤ 0xffffffff
 
 ---@class LuaPngRect
 ---@field x integer
 ---@field y integer
----@field width integer|nil @Î´ÌîÊ±¶Á w
----@field height integer|nil @Î´ÌîÊ±¶Á h
----@field w integer|nil @width ±ğÃû£¬½ö²ÎÊı¿ÉÓÃ
----@field h integer|nil @height ±ğÃû£¬½ö²ÎÊı¿ÉÓÃ
+---@field width integer|nil @æœªå¡«æ—¶è¯» w
+---@field height integer|nil @æœªå¡«æ—¶è¯» h
+---@field w integer|nil @width åˆ«åï¼Œä»…å‚æ•°å¯ç”¨
+---@field h integer|nil @height åˆ«åï¼Œä»…å‚æ•°å¯ç”¨
 
 ---@class LuaPngImageParam: LuaControlBaseParam
 ---@field image string|nil
@@ -229,96 +229,96 @@ function LuaEventHandle:Unregister() end
 ---@field imageHoverRect LuaPngRect|nil
 ---@field imagePress string|nil
 ---@field imagePressRect LuaPngRect|nil
----@field color integer|nil @Ä¬ÈÏ 0xffffffff
+---@field color integer|nil @é»˜è®¤ 0xffffffff
 
 ---@class LuaCanvasShape
 ---@field type string @line/rect/rectBorder/circle/circleBorder/path/pathBorder
----@field color integer|nil @ARGB£¬Ä¬ÈÏ 0xffffffff
----@field thickness integer|nil @Ä¬ÈÏ 1£¬×îĞ¡ 1
----@field segments integer|nil @ÇúÏß·Ö¶Î£¬Ä¬ÈÏ 16£¬·¶Î§ 1..128
----@field x integer|nil @¾ØĞÎÆğµã»òÔ²ĞÄ X£¬Ä¬ÈÏ 0
----@field y integer|nil @¾ØĞÎÆğµã»òÔ²ĞÄ Y£¬Ä¬ÈÏ 0
----@field width integer|nil @¾ØĞÎ¿í¶È£»w ±ğÃû
----@field height integer|nil @¾ØĞÎ¸ß¶È£»h ±ğÃû
+---@field color integer|nil @ARGBï¼Œé»˜è®¤ 0xffffffff
+---@field thickness integer|nil @é»˜è®¤ 1ï¼Œæœ€å° 1
+---@field segments integer|nil @æ›²çº¿åˆ†æ®µï¼Œé»˜è®¤ 16ï¼ŒèŒƒå›´ 1..128
+---@field x integer|nil @çŸ©å½¢èµ·ç‚¹æˆ–åœ†å¿ƒ Xï¼Œé»˜è®¤ 0
+---@field y integer|nil @çŸ©å½¢èµ·ç‚¹æˆ–åœ†å¿ƒ Yï¼Œé»˜è®¤ 0
+---@field width integer|nil @çŸ©å½¢å®½åº¦ï¼›w åˆ«å
+---@field height integer|nil @çŸ©å½¢é«˜åº¦ï¼›h åˆ«å
 ---@field w integer|nil
 ---@field h integer|nil
----@field x1 integer|nil @Ïß¶ÎÆğµã X
----@field y1 integer|nil @Ïß¶ÎÆğµã Y
----@field x2 integer|nil @Ïß¶ÎÖÕµã X
----@field y2 integer|nil @Ïß¶ÎÖÕµã Y
----@field radius integer|nil @Ô²°ë¾¶£»r ±ğÃû
+---@field x1 integer|nil @çº¿æ®µèµ·ç‚¹ X
+---@field y1 integer|nil @çº¿æ®µèµ·ç‚¹ Y
+---@field x2 integer|nil @çº¿æ®µç»ˆç‚¹ X
+---@field y2 integer|nil @çº¿æ®µç»ˆç‚¹ Y
+---@field radius integer|nil @åœ†åŠå¾„ï¼›r åˆ«å
 ---@field r integer|nil
----@field d string|nil @Â·¾¶ÃüÁî×Ö·û´®£¬¹© path/pathBorder Ê¹ÓÃ
+---@field d string|nil @è·¯å¾„å‘½ä»¤å­—ç¬¦ä¸²ï¼Œä¾› path/pathBorder ä½¿ç”¨
 
 ---@class LuaCanvasParam: LuaControlBaseParam
----@field w integer|nil @width Î´ÌîÊ±Ê¹ÓÃ
----@field h integer|nil @height Î´ÌîÊ±Ê¹ÓÃ
----@field shapes LuaCanvasShape[]|nil @°´Êı×éË³Ğò»æÖÆ£»ĞÎ×´×ø±êÏà¶Ô»­²¼£¬ÊÜ»­²¼·¶Î§²Ã¼ô
+---@field w integer|nil @width æœªå¡«æ—¶ä½¿ç”¨
+---@field h integer|nil @height æœªå¡«æ—¶ä½¿ç”¨
+---@field shapes LuaCanvasShape[]|nil @æŒ‰æ•°ç»„é¡ºåºç»˜åˆ¶ï¼›å½¢çŠ¶åæ ‡ç›¸å¯¹ç”»å¸ƒï¼Œå—ç”»å¸ƒèŒƒå›´è£å‰ª
 
 ---@class LuaAnimeParam: LuaControlBaseParam
----@field animeNo integer|nil @¶¯»­±àºÅ
----@field action integer|nil @¶¯»­¶¯×÷
----@field dir integer|nil @¶¯»­·½Ïò
----@field revert integer|nil @µ¹Ğò²¥·Å£º1£¬ÕıĞò²¥·Å£º0
+---@field animeNo integer|nil @åŠ¨ç”»ç¼–å·
+---@field action integer|nil @åŠ¨ç”»åŠ¨ä½œ
+---@field dir integer|nil @åŠ¨ç”»æ–¹å‘
+---@field revert integer|nil @å€’åºæ’­æ”¾ï¼š1ï¼Œæ­£åºæ’­æ”¾ï¼š0
 
 ---@class LuaTextParam: LuaControlBaseParam
----@field x integer|nil @ÎÄ±¾¿ò×óÉÏ½ÇX£¬Ä¬ÈÏ0£»Ïà¶Ô´°¿Ú»ò¸¸ÈİÆ÷ÄÚÈİÇø
----@field y integer|nil @ÎÄ±¾¿ò×óÉÏ½ÇY£¬Ä¬ÈÏ0£»±£³Ö¶¥¶ÔÆë
----@field width integer|nil @ÎÄ±¾¿ò¿í¶È£¬Ä¬ÈÏ0£»ÕıÊıÏŞÖÆÏÔÊ¾·¶Î§£¬0²»Ôö¼Ó¸ÃÖá×ÔÉí²Ã¼ô
----@field height integer|nil @ÎÄ±¾¿ò¸ß¶È£¬Ä¬ÈÏ0£»ÕıÊıÏŞÖÆÏÔÊ¾·¶Î§£¬0²»Ôö¼Ó¸ÃÖá×ÔÉí²Ã¼ô
----@field align integer|nil @Ë®Æ½¶ÔÆë£º0×ó¡¢1ÖĞ¡¢2ÓÒ£¬Ä¬ÈÏ0£»widthÎª0Ê±°´×ó¶ÔÆëÆğµã»æÖÆ
----@field text string|nil @Ä¬ÈÏ¿Õ×Ö·û´®
----@field font integer|nil @Ä¬ÈÏ 0£»Ê¹ÓÃ font.yml ×ÖÌå ID£¬ÕÒ²»µ½Ê±»ØÍË 0
----@field fontType integer|nil @font Î´ÌîÊ±Ê¹ÓÃ
----@field color integer|nil @Ä¬ÈÏ 0£¬½öµÍ 8 Î»ÉúĞ§
+---@field x integer|nil @æ–‡æœ¬æ¡†å·¦ä¸Šè§’Xï¼Œé»˜è®¤0ï¼›ç›¸å¯¹çª—å£æˆ–çˆ¶å®¹å™¨å†…å®¹åŒº
+---@field y integer|nil @æ–‡æœ¬æ¡†å·¦ä¸Šè§’Yï¼Œé»˜è®¤0ï¼›ä¿æŒé¡¶å¯¹é½
+---@field width integer|nil @æ–‡æœ¬æ¡†å®½åº¦ï¼Œé»˜è®¤0ï¼›æ­£æ•°é™åˆ¶æ˜¾ç¤ºèŒƒå›´ï¼Œ0ä¸å¢åŠ è¯¥è½´è‡ªèº«è£å‰ª
+---@field height integer|nil @æ–‡æœ¬æ¡†é«˜åº¦ï¼Œé»˜è®¤0ï¼›æ­£æ•°é™åˆ¶æ˜¾ç¤ºèŒƒå›´ï¼Œ0ä¸å¢åŠ è¯¥è½´è‡ªèº«è£å‰ª
+---@field align integer|nil @æ°´å¹³å¯¹é½ï¼š0å·¦ã€1ä¸­ã€2å³ï¼Œé»˜è®¤0ï¼›widthä¸º0æ—¶æŒ‰å·¦å¯¹é½èµ·ç‚¹ç»˜åˆ¶
+---@field text string|nil @é»˜è®¤ç©ºå­—ç¬¦ä¸²
+---@field font integer|nil @é»˜è®¤ 0ï¼›ä½¿ç”¨ font.yml å­—ä½“ IDï¼Œæ‰¾ä¸åˆ°æ—¶å›é€€ 0
+---@field fontType integer|nil @font æœªå¡«æ—¶ä½¿ç”¨
+---@field color integer|nil @é»˜è®¤ 0ï¼Œä»…ä½ 8 ä½ç”Ÿæ•ˆ
 
 ---@class LuaTextInputParam: LuaControlBaseParam
----@field text string|nil @Ä¬ÈÏ¿Õ×Ö·û´®
----@field font integer|nil @Ä¬ÈÏ 0£»Ê¹ÓÃ font.yml ×ÖÌå ID£¬ÕÒ²»µ½Ê±»ØÍË 0
----@field fontType integer|nil @font Î´ÌîÊ±Ê¹ÓÃ
----@field color integer|nil @Ä¬ÈÏ 0£¬½öµÍ 8 Î»ÉúĞ§
----@field maxLength integer|nil @GBK ×Ö½ÚÉÏÏŞ£¬Ä¬ÈÏ 287£»<=0 »ò >287 Ê±ÖØÖÃÎª 287£¬²»²ğºº×Ö
+---@field text string|nil @é»˜è®¤ç©ºå­—ç¬¦ä¸²
+---@field font integer|nil @é»˜è®¤ 0ï¼›ä½¿ç”¨ font.yml å­—ä½“ IDï¼Œæ‰¾ä¸åˆ°æ—¶å›é€€ 0
+---@field fontType integer|nil @font æœªå¡«æ—¶ä½¿ç”¨
+---@field color integer|nil @é»˜è®¤ 0ï¼Œä»…ä½ 8 ä½ç”Ÿæ•ˆ
+---@field maxLength integer|nil @GBK å­—èŠ‚ä¸Šé™ï¼Œé»˜è®¤ 287ï¼›<=0 æˆ– >287 æ—¶é‡ç½®ä¸º 287ï¼Œä¸æ‹†æ±‰å­—
 ---@field onChange LuaUITextEvent|nil
 ---@field onEnter LuaUITextEvent|nil
 
 ---@class LuaScrollViewParam: LuaControlBaseParam
----@field contentHeight integer|nil @Ä¬ÈÏ height£»Ğ¡ÓÚ height Ê±²»ÏÔÊ¾¹ö¶¯Ìõ
----@field scrollY integer|nil @Ä¬ÈÏ 0£»×Ô¶¯ÏŞÖÆµ½ 0..maxScrollY£¬²¢°´ scrollStep ¶ÔÆë
----@field barWidth integer|nil @Ä¬ÈÏ 8£»½ö´¹Ö±¹ö¶¯Ìõ
----@field scrollStep integer|nil @Ä¬ÈÏ 1£»<=0 Ê±ÖØÖÃÎª 1
+---@field contentHeight integer|nil @é»˜è®¤ heightï¼›å°äº height æ—¶ä¸æ˜¾ç¤ºæ»šåŠ¨æ¡
+---@field scrollY integer|nil @é»˜è®¤ 0ï¼›è‡ªåŠ¨é™åˆ¶åˆ° 0..maxScrollYï¼Œå¹¶æŒ‰ scrollStep å¯¹é½
+---@field barWidth integer|nil @é»˜è®¤ 8ï¼›ä»…å‚ç›´æ»šåŠ¨æ¡
+---@field scrollStep integer|nil @é»˜è®¤ 1ï¼›<=0 æ—¶é‡ç½®ä¸º 1
 
 ---@class LuaMapParam: LuaControlBaseParam
----@field w integer|nil @width Î´ÌîÊ±Ê¹ÓÃ
----@field h integer|nil @height Î´ÌîÊ±Ê¹ÓÃ
----@field mapX integer|nil @ÖĞĞÄµØÍ¼ X£»Î´Ìî»ò -1 Ê±Ê¹ÓÃ½ÇÉ«µ±Ç°µØÍ¼ X
----@field mapY integer|nil @ÖĞĞÄµØÍ¼ Y£»Î´Ìî»ò -1 Ê±Ê¹ÓÃ½ÇÉ«µ±Ç°µØÍ¼ Y
----@field mapId integer|nil @Î´Ìî»ò -1 Ê±Ê¹ÓÃµ±Ç°µØÍ¼ ID
----@field floor integer|nil @Î´Ìî»ò -1 Ê±Ê¹ÓÃµ±Ç°Â¥²ã
+---@field w integer|nil @width æœªå¡«æ—¶ä½¿ç”¨
+---@field h integer|nil @height æœªå¡«æ—¶ä½¿ç”¨
+---@field mapX integer|nil @ä¸­å¿ƒåœ°å›¾ Xï¼›æœªå¡«æˆ– -1 æ—¶ä½¿ç”¨è§’è‰²å½“å‰åœ°å›¾ X
+---@field mapY integer|nil @ä¸­å¿ƒåœ°å›¾ Yï¼›æœªå¡«æˆ– -1 æ—¶ä½¿ç”¨è§’è‰²å½“å‰åœ°å›¾ Y
+---@field mapId integer|nil @æœªå¡«æˆ– -1 æ—¶ä½¿ç”¨å½“å‰åœ°å›¾ ID
+---@field floor integer|nil @æœªå¡«æˆ– -1 æ—¶ä½¿ç”¨å½“å‰æ¥¼å±‚
 
 ---@class LuaMapPointParam
----@field mapX integer @µØÍ¼ X
----@field mapY integer @µØÍ¼ Y
----@field type integer @0 Ô²µã£¬1 ·½ĞÎ£¬2 Èı½ÇĞÎ£¬3 µ¹Èı½Ç
----@field size integer|nil @Ä¬ÈÏ 2£¬·¶Î§ 1..16
----@field color integer[]|nil @ARGB ÑÕÉ«Êı×é£»äÖÈ¾Ê±°´Ö¡Ñ­»·£¬Ä¬ÈÏ {0xffffffff}
+---@field mapX integer @åœ°å›¾ X
+---@field mapY integer @åœ°å›¾ Y
+---@field type integer @0 åœ†ç‚¹ï¼Œ1 æ–¹å½¢ï¼Œ2 ä¸‰è§’å½¢ï¼Œ3 å€’ä¸‰è§’
+---@field size integer|nil @é»˜è®¤ 2ï¼ŒèŒƒå›´ 1..16
+---@field color integer[]|nil @ARGB é¢œè‰²æ•°ç»„ï¼›æ¸²æŸ“æ—¶æŒ‰å¸§å¾ªç¯ï¼Œé»˜è®¤ {0xffffffff}
 
 ---@class LuaMapPoint: LuaMapPointParam
 
 ---@class LuaAutoCopliotRoutePoint
----@field x integer @µØÍ¼ X
----@field y integer @µØÍ¼ Y
+---@field x integer @åœ°å›¾ X
+---@field y integer @åœ°å›¾ Y
 
 ---@class LuaControlSetParam
----@field align integer|nil @½öAddTextÎÄ±¾¿ò£º0×ó¡¢1ÖĞ¡¢2ÓÒ£»Ô­ÉúÃªµãÎÄ±¾ÉèÖÃÊ±±¨´í
----@field seqNo integer|nil @Ğ´Èë×Ô¶¯ÖØÅÅ£»ÔªËØ±éÀúÆÚ¼äĞ´ m_log ²¢±¨´í£¬»Ö¸´Ô­ seqNo
+---@field align integer|nil @ä»…AddTextæ–‡æœ¬æ¡†ï¼š0å·¦ã€1ä¸­ã€2å³ï¼›åŸç”Ÿé”šç‚¹æ–‡æœ¬è®¾ç½®æ—¶æŠ¥é”™
+---@field seqNo integer|nil @å†™å…¥è‡ªåŠ¨é‡æ’ï¼›å…ƒç´ éå†æœŸé—´å†™ m_log å¹¶æŠ¥é”™ï¼Œæ¢å¤åŸ seqNo
 ---@field name string|nil
 ---@field x integer|nil
 ---@field y integer|nil
 ---@field width integer|nil
 ---@field height integer|nil
----@field visible boolean|nil @false Ê±²»»æÖÆ¡¢²»ÏìÓ¦ process£¬²¢ÇåÀíÊó±ê/ÊäÈë×´Ì¬
+---@field visible boolean|nil @false æ—¶ä¸ç»˜åˆ¶ã€ä¸å“åº” processï¼Œå¹¶æ¸…ç†é¼ æ ‡/è¾“å…¥çŠ¶æ€
 ---@field hitable boolean|nil
----@field image integer|string|nil @Í¼Æ¬¿Ø¼şÎªÍ¼ºÅ£¬PNG Í¼Æ¬¿Ø¼şÎªÂ·¾¶
+---@field image integer|string|nil @å›¾ç‰‡æ§ä»¶ä¸ºå›¾å·ï¼ŒPNG å›¾ç‰‡æ§ä»¶ä¸ºè·¯å¾„
 ---@field imageHover integer|string|nil
 ---@field imageHoverRect LuaPngRect|nil
 ---@field imagePress integer|string|nil
@@ -327,22 +327,22 @@ function LuaEventHandle:Unregister() end
 ---@field color integer|nil
 ---@field text string|nil
 ---@field font integer|nil
----@field fontType integer|nil @font Î´ÌîÊ±Ê¹ÓÃ
----@field maxLength integer|nil @½öÊäÈë¿ò¿Ø¼ş
----@field animeNo integer|nil @½ö¶¯»­¿Ø¼ş£»Ö»½ÓÊÜÊıÖµĞÍ
----@field action integer|nil @½ö¶¯»­¿Ø¼ş£»Ö»½ÓÊÜÊıÖµĞÍ£¬¶ÔÓ¦ YobiAction.actionState
----@field dir integer|nil @½ö¶¯»­¿Ø¼ş£»Ö»½ÓÊÜÊıÖµĞÍ£¬¶ÔÓ¦ YobiAction.dir
----@field revertPlay integer|nil @½ö¶¯»­¿Ø¼ş£»·Ç 0 Ê±´«¸ø UIElementData_2.revertPlay
----@field revert integer|nil @revertPlay ±ğÃû£¬½ö²ÎÊı¿ÉÓÃ
----@field scrollY integer|nil @½ö ScrollView£»×Ô¶¯ÏŞÖÆµ½ 0..maxScrollY£¬²¢°´ scrollStep ¶ÔÆë
----@field contentHeight integer|nil @½ö ScrollView
----@field barWidth integer|nil @½ö ScrollView£»<=0 Ê±ÖØÖÃÎª 8
----@field scrollStep integer|nil @½ö ScrollView£»<=0 Ê±ÖØÖÃÎª 1
----@field mapX integer|nil @½öµØÍ¼¿Ø¼ş£»Î´Ìî±£³ÖÔ­Öµ£»-1 Ê±Ê¹ÓÃ½ÇÉ«µ±Ç°µØÍ¼ X
----@field mapY integer|nil @½öµØÍ¼¿Ø¼ş£»Î´Ìî±£³ÖÔ­Öµ£»-1 Ê±Ê¹ÓÃ½ÇÉ«µ±Ç°µØÍ¼ Y
----@field mapId integer|nil @½öµØÍ¼¿Ø¼ş£»Î´Ìî±£³ÖÔ­Öµ£»-1 Ê±Ê¹ÓÃµ±Ç°µØÍ¼ ID
----@field floor integer|nil @½öµØÍ¼¿Ø¼ş£»Î´Ìî±£³ÖÔ­Öµ£»-1 Ê±Ê¹ÓÃµ±Ç°Â¥²ã
----@field shapes LuaCanvasShape[]|nil @½ö»­²¼£»ÕûÌåÌæ»»ĞÎ×´ÁĞ±í£¬¿Õ±íÇå¿Õ£»²»Ìá¹© shapes ¶ÁÈ¡½Ó¿Ú
+---@field fontType integer|nil @font æœªå¡«æ—¶ä½¿ç”¨
+---@field maxLength integer|nil @ä»…è¾“å…¥æ¡†æ§ä»¶
+---@field animeNo integer|nil @ä»…åŠ¨ç”»æ§ä»¶ï¼›åªæ¥å—æ•°å€¼å‹
+---@field action integer|nil @ä»…åŠ¨ç”»æ§ä»¶ï¼›åªæ¥å—æ•°å€¼å‹ï¼Œå¯¹åº” YobiAction.actionState
+---@field dir integer|nil @ä»…åŠ¨ç”»æ§ä»¶ï¼›åªæ¥å—æ•°å€¼å‹ï¼Œå¯¹åº” YobiAction.dir
+---@field revertPlay integer|nil @ä»…åŠ¨ç”»æ§ä»¶ï¼›é 0 æ—¶ä¼ ç»™ UIElementData_2.revertPlay
+---@field revert integer|nil @revertPlay åˆ«åï¼Œä»…å‚æ•°å¯ç”¨
+---@field scrollY integer|nil @ä»… ScrollViewï¼›è‡ªåŠ¨é™åˆ¶åˆ° 0..maxScrollYï¼Œå¹¶æŒ‰ scrollStep å¯¹é½
+---@field contentHeight integer|nil @ä»… ScrollView
+---@field barWidth integer|nil @ä»… ScrollViewï¼›<=0 æ—¶é‡ç½®ä¸º 8
+---@field scrollStep integer|nil @ä»… ScrollViewï¼›<=0 æ—¶é‡ç½®ä¸º 1
+---@field mapX integer|nil @ä»…åœ°å›¾æ§ä»¶ï¼›æœªå¡«ä¿æŒåŸå€¼ï¼›-1 æ—¶ä½¿ç”¨è§’è‰²å½“å‰åœ°å›¾ X
+---@field mapY integer|nil @ä»…åœ°å›¾æ§ä»¶ï¼›æœªå¡«ä¿æŒåŸå€¼ï¼›-1 æ—¶ä½¿ç”¨è§’è‰²å½“å‰åœ°å›¾ Y
+---@field mapId integer|nil @ä»…åœ°å›¾æ§ä»¶ï¼›æœªå¡«ä¿æŒåŸå€¼ï¼›-1 æ—¶ä½¿ç”¨å½“å‰åœ°å›¾ ID
+---@field floor integer|nil @ä»…åœ°å›¾æ§ä»¶ï¼›æœªå¡«ä¿æŒåŸå€¼ï¼›-1 æ—¶ä½¿ç”¨å½“å‰æ¥¼å±‚
+---@field shapes LuaCanvasShape[]|nil @ä»…ç”»å¸ƒï¼›æ•´ä½“æ›¿æ¢å½¢çŠ¶åˆ—è¡¨ï¼Œç©ºè¡¨æ¸…ç©ºï¼›ä¸æä¾› shapes è¯»å–æ¥å£
 ---@field onUpdate LuaControlCallback|nil
 ---@field onDraw LuaControlCallback|nil
 ---@field onEvent LuaUIEvent|nil
@@ -356,28 +356,28 @@ function LuaEventHandle:Unregister() end
 ---@field onEnter LuaUITextEvent|nil
 
 ---@class LuaWindowSetParam
----@field category integer|nil @Î´Ìî±£³ÖÔ­Öµ£»°´ÓĞ·ûºÅ 8 Î»±£´æ£¬¸³Öµ±¾Éí²»Á¢¼´¹Ø±Õ´°¿Ú
+---@field category integer|nil @æœªå¡«ä¿æŒåŸå€¼ï¼›æŒ‰æœ‰ç¬¦å· 8 ä½ä¿å­˜ï¼Œèµ‹å€¼æœ¬èº«ä¸ç«‹å³å…³é—­çª—å£
 ---@field x integer|nil
 ---@field y integer|nil
 ---@field width integer|nil
 ---@field height integer|nil
 ---@field layer integer|nil
----@field visible boolean|nil @false Ê±Òş²Ø´°¿Ú²¢ÇåÀí¿Ø¼şÊó±ê×´Ì¬¡¢ÍÏ¶¯×´Ì¬ºÍÊäÈë¿ò½¹µã
----@field dragMove integer|nil @Î´Ìî±£³ÖÔ­Öµ£»1 Ê±ÔÊĞí´°¿Ú¿Õ°×ÇøÓò×ó¼üÍÏ¶¯
+---@field visible boolean|nil @false æ—¶éšè—çª—å£å¹¶æ¸…ç†æ§ä»¶é¼ æ ‡çŠ¶æ€ã€æ‹–åŠ¨çŠ¶æ€å’Œè¾“å…¥æ¡†ç„¦ç‚¹
+---@field dragMove integer|nil @æœªå¡«ä¿æŒåŸå€¼ï¼›1 æ—¶å…è®¸çª—å£ç©ºç™½åŒºåŸŸå·¦é”®æ‹–åŠ¨
 ---@field update LuaWindowCallback|nil
 ---@field draw LuaWindowCallback|nil
----@field onUpdate LuaWindowCallback|nil @update ±ğÃû
----@field onDraw LuaWindowCallback|nil @draw ±ğÃû
+---@field onUpdate LuaWindowCallback|nil @update åˆ«å
+---@field onDraw LuaWindowCallback|nil @draw åˆ«å
 ---@field onEvent LuaWindowEvent|nil
 
 ---@class LuaDrawRectParam
----@field x integer|nil @Ä¬ÈÏ 0
----@field y integer|nil @Ä¬ÈÏ 0
----@field width integer|nil @Î´ÌîÊ±¶Á w
----@field height integer|nil @Î´ÌîÊ±¶Á h
----@field w integer|nil @width ±ğÃû
----@field h integer|nil @height ±ğÃû
----@field color integer|nil @Ä¬ÈÏ 0
+---@field x integer|nil @é»˜è®¤ 0
+---@field y integer|nil @é»˜è®¤ 0
+---@field width integer|nil @æœªå¡«æ—¶è¯» w
+---@field height integer|nil @æœªå¡«æ—¶è¯» h
+---@field w integer|nil @width åˆ«å
+---@field h integer|nil @height åˆ«å
+---@field color integer|nil @é»˜è®¤ 0
 
 ---@param param LuaImageParam
 ---@return LuaControl|nil control
@@ -395,9 +395,9 @@ function LuaWindow:AddPngImage(param) end
 ---@return LuaControl|nil control
 function LuaWindow:AddCanvas(param) end
 
--- ´´½¨¡¢Set¡¢Ö±½Ó¸³ÖµºÍ¶ÁÈ¡Ê¹ÓÃÏàÍ¬ÎÄ±¾¿ò¼¸ºÎ£»³ß´ç±ä»¯²»ÒÆ¶¯×óÉÏ½Ç¡£
--- ²Ã¼ôÓë¸¸ÈİÆ÷Ïà½»£»ÏÈ°´×ÖĞÎ¿í¸ß¼°ÒõÓ°·¶Î§ÌŞ³ıÍêÈ«²»¿É¼û×Ö·û£¬ÔÙ°´ÎÆÀí²Ã¼ôÏà½»²¿·Ö¡£
--- ²»×Ô¶¯»»ĞĞ»òÌí¼ÓÊ¡ÂÔºÅ¡£ÎÄ±¾Ä¬ÈÏhitable=false£¬alignÄ¬ÈÏ0£¨×ó¶ÔÆë£©¡£
+-- åˆ›å»ºã€Setã€ç›´æ¥èµ‹å€¼å’Œè¯»å–ä½¿ç”¨ç›¸åŒæ–‡æœ¬æ¡†å‡ ä½•ï¼›å°ºå¯¸å˜åŒ–ä¸ç§»åŠ¨å·¦ä¸Šè§’ã€‚
+-- è£å‰ªä¸çˆ¶å®¹å™¨ç›¸äº¤ï¼›å…ˆæŒ‰å­—å½¢å®½é«˜åŠé˜´å½±èŒƒå›´å‰”é™¤å®Œå…¨ä¸å¯è§å­—ç¬¦ï¼Œå†æŒ‰çº¹ç†è£å‰ªç›¸äº¤éƒ¨åˆ†ã€‚
+-- ä¸è‡ªåŠ¨æ¢è¡Œæˆ–æ·»åŠ çœç•¥å·ã€‚æ–‡æœ¬é»˜è®¤hitable=falseï¼Œaligné»˜è®¤0ï¼ˆå·¦å¯¹é½ï¼‰ã€‚
 ---@param param LuaTextParam
 ---@return LuaControl|nil control
 function LuaWindow:AddText(param) end
@@ -414,14 +414,14 @@ function LuaWindow:AddScrollView(param) end
 ---@return LuaControl|nil control
 function LuaWindow:AddMap(param) end
 
----°´ÎÈ¶¨ ID ²éÕÒ£¬´°¿ÚÊ§Ğ§/ÔªËØÈ±Ê§·µ»Ø nil£»²»´´½¨ÔªËØ»ò Lua °ó¶¨¡£
----@param elementId LuaElementIdParam @0/nil/¿Õ×Ö·û´®·µ»Ø nil£¬²»×Ô¶¯·ÖÅä£»·Ç·¨ ID ±¨´í
+---æŒ‰ç¨³å®š ID æŸ¥æ‰¾ï¼Œçª—å£å¤±æ•ˆ/å…ƒç´ ç¼ºå¤±è¿”å› nilï¼›ä¸åˆ›å»ºå…ƒç´ æˆ– Lua ç»‘å®šã€‚
+---@param elementId LuaElementIdParam @0/nil/ç©ºå­—ç¬¦ä¸²è¿”å› nilï¼Œä¸è‡ªåŠ¨åˆ†é…ï¼›éæ³• ID æŠ¥é”™
 ---@return LuaControl|nil element
 function LuaWindow:FindElementById(elementId) end
 
----É¾³ıÔªËØ¼°ÈİÆ÷×ÓËï£»Ô­ÉúºÍÀ©Õ¹´°¿ÚÍ³Ò»Ö§³Ö¡£
----@param elementId LuaElementIdParam @0/nil/¿Õ×Ö·û´®·µ»Ø false£»·Ç·¨ ID ±¨´í
----@return boolean removed @´°¿ÚÊ§Ğ§»òÔªËØ²»´æÔÚ·µ»Ø false
+---åˆ é™¤å…ƒç´ åŠå®¹å™¨å­å­™ï¼›åŸç”Ÿå’Œæ‰©å±•çª—å£ç»Ÿä¸€æ”¯æŒã€‚
+---@param elementId LuaElementIdParam @0/nil/ç©ºå­—ç¬¦ä¸²è¿”å› falseï¼›éæ³• ID æŠ¥é”™
+---@return boolean removed @çª—å£å¤±æ•ˆæˆ–å…ƒç´ ä¸å­˜åœ¨è¿”å› false
 function LuaWindow:RemoveElement(elementId) end
 
 ---@param param LuaWindowSetParam
@@ -432,108 +432,108 @@ function LuaWindow:Set(param) end
 function LuaWindow:Close() end
 
 ---@param vkMain integer @0..255
----@param stateMask integer @1..255£¬¼û CONST.KeyStateFlag
+---@param stateMask integer @1..255ï¼Œè§ CONST.KeyStateFlag
 ---@return boolean pressed
 function LuaWindow:CheckKeyState(vkMain, stateMask) end
 
 ---@param vkMain integer @0..255
----@param vkList LuaVkList @¸½¼Ó°´×¡¼ü£»¿ÉÎªµ¥¸ö VK »òÊı×é
----@param stateMask integer @1..255£¬¼û CONST.KeyStateFlag
+---@param vkList LuaVkList @é™„åŠ æŒ‰ä½é”®ï¼›å¯ä¸ºå•ä¸ª VK æˆ–æ•°ç»„
+---@param stateMask integer @1..255ï¼Œè§ CONST.KeyStateFlag
 ---@return boolean pressed
 function LuaWindow:CheckKeyState(vkMain, vkList, stateMask) end
 
----Çå¿Õ´°¿ÚÈ«²¿ÔªËØ£¬±£Áô´°¿ÚÊôĞÔ¼°´°¿Ú»Øµ÷£»¿Õ¼¯ºÏÖØ¸´Çå¿Õ³É¹¦¡£
----@return boolean success @´°¿ÚÊ§Ğ§·µ»Ø false
+---æ¸…ç©ºçª—å£å…¨éƒ¨å…ƒç´ ï¼Œä¿ç•™çª—å£å±æ€§åŠçª—å£å›è°ƒï¼›ç©ºé›†åˆé‡å¤æ¸…ç©ºæˆåŠŸã€‚
+---@return boolean success @çª—å£å¤±æ•ˆè¿”å› false
 function LuaWindow:ClearChildren() end
 
----@param text string|nil @nil Ê±°´¿Õ×Ö·û´®´¦Àí
+---@param text string|nil @nil æ—¶æŒ‰ç©ºå­—ç¬¦ä¸²å¤„ç†
 ---@return boolean success
 function LuaWindow:ShowTips(text) end
 
 ---@param param LuaDrawRectParam
----@return boolean success @´°¿ÚÒş²ØÊ±·µ»Ø false
+---@return boolean success @çª—å£éšè—æ—¶è¿”å› false
 ---@return integer|nil index
 function LuaWindow:DrawRect(param) end
 
----Ö»¸üĞÂËù´«×Ö¶Î£»id/controlId/elementId Ö»¶Á£¬°üº¬ËüÃÇ»á±¨´í¡£
+---åªæ›´æ–°æ‰€ä¼ å­—æ®µï¼›id/controlId/elementId åªè¯»ï¼ŒåŒ…å«å®ƒä»¬ä¼šæŠ¥é”™ã€‚
 ---@param param LuaControlSetParam
----@return boolean success @ÔªËØÊ§Ğ§»ò²ÎÊı²»ÊÇ table ·µ»Ø false£»Ö±½Ó¸øÊ§Ğ§¶ÔÏó¸³ÖµÔò±¨´í
+---@return boolean success @å…ƒç´ å¤±æ•ˆæˆ–å‚æ•°ä¸æ˜¯ table è¿”å› falseï¼›ç›´æ¥ç»™å¤±æ•ˆå¯¹è±¡èµ‹å€¼åˆ™æŠ¥é”™
 function LuaControl:Set(param) end
 
 ---@param param LuaMapPointParam
----@return boolean success @½öµØÍ¼¿Ø¼ş³É¹¦
----@return integer|nil index @ĞÂÔöµãĞòºÅ
+---@return boolean success @ä»…åœ°å›¾æ§ä»¶æˆåŠŸ
+---@return integer|nil index @æ–°å¢ç‚¹åºå·
 function LuaControl:AddPoint(param) end
 
----@param mapX integer @µØÍ¼ X
----@param mapY integer @µØÍ¼ Y
----@return integer removed @É¾³ıµÄµãÊıÁ¿£»·ÇµØÍ¼¿Ø¼ş»ò²ÎÊı·Ç·¨·µ»Ø 0
+---@param mapX integer @åœ°å›¾ X
+---@param mapY integer @åœ°å›¾ Y
+---@return integer removed @åˆ é™¤çš„ç‚¹æ•°é‡ï¼›éåœ°å›¾æ§ä»¶æˆ–å‚æ•°éæ³•è¿”å› 0
 function LuaControl:RemovePoints(mapX, mapY) end
 
----@return LuaMapPoint[] points @½öµØÍ¼¿Ø¼ş·µ»ØµãÁĞ±í¿½±´£¬ÆäËû¿Ø¼ş·µ»Ø¿Õ±í
+---@return LuaMapPoint[] points @ä»…åœ°å›¾æ§ä»¶è¿”å›ç‚¹åˆ—è¡¨æ‹·è´ï¼Œå…¶ä»–æ§ä»¶è¿”å›ç©ºè¡¨
 function LuaControl:GetPoints() end
 
 ---@class WinMgrModule
 WinMgr = WinMgr or {}
 
 ---@param param LuaWindowParam
----@return integer status @0 ĞÂ½¨´°¿Ú£¬1 ¸´ÓÃÒÑÓĞÀ©Õ¹´°¿Ú²¢¸üĞÂËù´«ÊôĞÔ
+---@return integer status @0 æ–°å»ºçª—å£ï¼Œ1 å¤ç”¨å·²æœ‰æ‰©å±•çª—å£å¹¶æ›´æ–°æ‰€ä¼ å±æ€§
 ---@return LuaWindow window
 function WinMgr.NewWindow(param) end
 
 ---@param id integer
----@return LuaWindow|nil window @Ô­Éú¡¢Lua´´½¨¼°ÎŞ°ó¶¨À©Õ¹´°¿ÚÍ³Ò»ÒıÓÃ£»²»´æÔÚ»ò¹Ø±ÕÖĞ·µ»Ø nil
+---@return LuaWindow|nil window @åŸç”Ÿã€Luaåˆ›å»ºåŠæ— ç»‘å®šæ‰©å±•çª—å£ç»Ÿä¸€å¼•ç”¨ï¼›ä¸å­˜åœ¨æˆ–å…³é—­ä¸­è¿”å› nil
 function WinMgr.FindWindow(id) end
 
 ---@param id integer
----@return integer success @1 ³É¹¦£¬0 Ê§°Ü
+---@return integer success @1 æˆåŠŸï¼Œ0 å¤±è´¥
 function WinMgr.Focus(id) end
 
 ---@param id integer
 function WinMgr.Close(id) end
 
----¿ªÊ¼×Ô¶¯µ¼º½µ½µØÍ¼×ø±ê£»»á³ÖĞø·Ö¶ÎÒÆ¶¯Ö±µ½µ½´ï»òµ÷ÓÃ StopCopilot
----@param x integer @Ä¿±êµØÍ¼ X
----@param y integer @Ä¿±êµØÍ¼ Y
+---å¼€å§‹è‡ªåŠ¨å¯¼èˆªåˆ°åœ°å›¾åæ ‡ï¼›ä¼šæŒç»­åˆ†æ®µç§»åŠ¨ç›´åˆ°åˆ°è¾¾æˆ–è°ƒç”¨ StopCopilot
+---@param x integer @ç›®æ ‡åœ°å›¾ X
+---@param y integer @ç›®æ ‡åœ°å›¾ Y
 function WinMgr.AutoCopilot(x, y) end
 
----Í£Ö¹µ±Ç°×Ô¶¯µ¼º½
+---åœæ­¢å½“å‰è‡ªåŠ¨å¯¼èˆª
 function WinMgr.StopCopilot() end
----»ñÈ¡µ±Ç°×Ô¶¯µ¼º½×´Ì¬
----@return integer state @1 µ¼º½ÖĞ£¬0 Î´µ¼º½
+---è·å–å½“å‰è‡ªåŠ¨å¯¼èˆªçŠ¶æ€
+---@return integer state @1 å¯¼èˆªä¸­ï¼Œ0 æœªå¯¼èˆª
 function WinMgr.GetAutoCopliotState() end
 
----»ñÈ¡×î½üÒ»´Î×Ô¶¯µ¼º½¼ÆËã³öµÄÂ·Ïß
----@return LuaAutoCopliotRoutePoint[] route @Î´µ¼º½¡¢Ä¿±êÔ½½ç»òÎŞ·¨¼ÆËãÂ·ÏßÊ±·µ»Ø¿Õ±í
+---è·å–æœ€è¿‘ä¸€æ¬¡è‡ªåŠ¨å¯¼èˆªè®¡ç®—å‡ºçš„è·¯çº¿
+---@return LuaAutoCopliotRoutePoint[] route @æœªå¯¼èˆªã€ç›®æ ‡è¶Šç•Œæˆ–æ— æ³•è®¡ç®—è·¯çº¿æ—¶è¿”å›ç©ºè¡¨
 function WinMgr.GetAutoCopliotRoute() end
 
 ---@param callback LuaSceneStateChangedCallback
----@return LuaEventHandle handle @µ÷ÓÃ handle:Unregister() ·´×¢²á
+---@return LuaEventHandle handle @è°ƒç”¨ handle:Unregister() åæ³¨å†Œ
 function WinMgr.OnSceneStateChanged(callback) end
 
----×¢²á±¾»á»°Î¨Ò»×Ô¶¯Õ½¶·´¦ÀíÆ÷£»ĞÂ×¢²áÌæ»»¾É×¢²á£¬²»»Ö¸´±»Ìæ»»µÄ´¦ÀíÆ÷¡£
----»Øµ÷²ÎÊıÎª battleInfo¡¢playerData£»ÎŞÓĞĞ§»Øµ÷¡¢Î´½ÓÄÉ»ò»Øµ÷Òì³£Ê±ÑØÔ­Á÷³ÌÍ£ÓÃ×Ô¶¯Ä£Ê½¡£
----»Øµ÷ÄÚ×¢Ïú/Ìæ»»´ÓÏÂ´ÎÅÉ·¢ÉúĞ§£¬±¾´ÎÈÔÊ¹ÓÃÒÑµ÷ÓÃ»Øµ÷µÄ·µ»ØÖµ¡£
+---æ³¨å†Œæœ¬ä¼šè¯å”¯ä¸€è‡ªåŠ¨æˆ˜æ–—å¤„ç†å™¨ï¼›æ–°æ³¨å†Œæ›¿æ¢æ—§æ³¨å†Œï¼Œä¸æ¢å¤è¢«æ›¿æ¢çš„å¤„ç†å™¨ã€‚
+---å›è°ƒå‚æ•°ä¸º battleInfoã€playerDataï¼›æ— æœ‰æ•ˆå›è°ƒã€æœªæ¥çº³æˆ–å›è°ƒå¼‚å¸¸æ—¶æ²¿åŸæµç¨‹åœç”¨è‡ªåŠ¨æ¨¡å¼ã€‚
+---å›è°ƒå†…æ³¨é”€/æ›¿æ¢ä»ä¸‹æ¬¡æ´¾å‘ç”Ÿæ•ˆï¼Œæœ¬æ¬¡ä»ä½¿ç”¨å·²è°ƒç”¨å›è°ƒçš„è¿”å›å€¼ã€‚
 ---@param callback LuaAutoBattleCallback
----@return LuaEventHandle handle @Ö§³Ö Unregister/valid/active£»Ä£¿éÄÚÓÅÏÈ self:onAutoBattleEvent
+---@return LuaEventHandle handle @æ”¯æŒ Unregister/valid/activeï¼›æ¨¡å—å†…ä¼˜å…ˆ self:onAutoBattleEvent
 function WinMgr.OnAutoBattleEvent(callback) end
 
----@param callback fun(focusWinId: integer, blurWinId: integer) @-1 ±íÊ¾ÎŞ½¹µã´°¿Ú
----@return LuaEventHandle handle @µ÷ÓÃ handle:Unregister() ·´×¢²á
+---@param callback fun(focusWinId: integer, blurWinId: integer) @-1 è¡¨ç¤ºæ— ç„¦ç‚¹çª—å£
+---@return LuaEventHandle handle @è°ƒç”¨ handle:Unregister() åæ³¨å†Œ
 function WinMgr.OnWindowFocusChanged(callback) end
 
----¶©ÔÄÈ«²¿Ô­Éú/À©Õ¹´°¿ÚµÄĞÂ½¨ÊÂ¼ş£¬ÏÂÒ»´Î UI ¸üĞÂÅÉ·¢£»¸´ÓÃ¡¢ÖÃÇ°¡¢ÖØĞÂÏÔÊ¾²»´¥·¢¡£
----»Øµ÷Ç°´°¿ÚÒÑ¹Ø±Õ»ò±»Ìæ»»ÔòÌø¹ı£»»Øµ÷¿ÉÓÃ FindWindow ²éÑ¯¡£·µ»ØÖµºöÂÔ¡£
+---è®¢é˜…å…¨éƒ¨åŸç”Ÿ/æ‰©å±•çª—å£çš„æ–°å»ºäº‹ä»¶ï¼Œä¸‹ä¸€æ¬¡ UI æ›´æ–°æ´¾å‘ï¼›å¤ç”¨ã€ç½®å‰ã€é‡æ–°æ˜¾ç¤ºä¸è§¦å‘ã€‚
+---å›è°ƒå‰çª—å£å·²å…³é—­æˆ–è¢«æ›¿æ¢åˆ™è·³è¿‡ï¼›å›è°ƒå¯ç”¨ FindWindow æŸ¥è¯¢ã€‚è¿”å›å€¼å¿½ç•¥ã€‚
 ---@param callback LuaWindowOpenCallback
----@return LuaEventHandle handle @µ÷ÓÃ handle:Unregister() ×¢Ïú£»Ä£¿éÄÚÓÅÏÈ self:onWindowOpen
+---@return LuaEventHandle handle @è°ƒç”¨ handle:Unregister() æ³¨é”€ï¼›æ¨¡å—å†…ä¼˜å…ˆ self:onWindowOpen
 function WinMgr.OnWindowOpen(callback) end
 
 ---@param callback fun(winId: integer)
----@return LuaEventHandle handle @µ÷ÓÃ handle:Unregister() ·´×¢²á
+---@return LuaEventHandle handle @è°ƒç”¨ handle:Unregister() åæ³¨å†Œ
 function WinMgr.OnWindowClose(callback) end
 
 ---@param callback LuaChatMessageCallback
----@return LuaEventHandle handle @callback ·µ»Ø 1 Ê±À¹½Ø·¢ËÍÊÂ¼ş
+---@return LuaEventHandle handle @callback è¿”å› 1 æ—¶æ‹¦æˆªå‘é€äº‹ä»¶
 function WinMgr.OnChatMessage(callback) end
 
 ---@param header string
@@ -547,89 +547,89 @@ function WinMgr.OnPacketRecv(header, callback) end
 function WinMgr.OnPacketSend(header, callback) end
 
 ---@param vkMain integer @0..255
----@param stateMask integer @1..255£¬¼û CONST.KeyStateFlag
+---@param stateMask integer @1..255ï¼Œè§ CONST.KeyStateFlag
 ---@param callback LuaKeyPressCallback
 ---@return LuaEventHandle handle
 function WinMgr.OnKeyPress(vkMain, stateMask, callback) end
 
 ---@param vkMain integer @0..255
----@param vkList LuaVkList @¸½¼Ó°´×¡¼ü£»¿ÉÎªµ¥¸ö VK »òÊı×é
----@param stateMask integer @1..255£¬¼û CONST.KeyStateFlag
+---@param vkList LuaVkList @é™„åŠ æŒ‰ä½é”®ï¼›å¯ä¸ºå•ä¸ª VK æˆ–æ•°ç»„
+---@param stateMask integer @1..255ï¼Œè§ CONST.KeyStateFlag
 ---@param callback LuaKeyPressCallback
 ---@return LuaEventHandle handle
 function WinMgr.OnKeyPress(vkMain, vkList, stateMask, callback) end
 
----ÖğÌõ½ÓÊÕËùÊôÇ°Ì¨»á»°µÄ´¹Ö±¹öÂÖ£»ÔÚÄ¬ÈÏ¹ö¶¯Ç°°´×¢²áË³Ğòµ÷ÓÃ¡£
----½ö·µ»Ø²¼¶û true ²ÅÀ¹½Ø¸ÃÌõ²¢Í£Ö¹ºóĞø¶©ÔÄ£»false/nil »ò»Øµ÷´íÎó¼ÌĞøºóĞø¶©ÔÄºÍÄ¬ÈÏ¹ö¶¯¡£
+---é€æ¡æ¥æ”¶æ‰€å±å‰å°ä¼šè¯çš„å‚ç›´æ»šè½®ï¼›åœ¨é»˜è®¤æ»šåŠ¨å‰æŒ‰æ³¨å†Œé¡ºåºè°ƒç”¨ã€‚
+---ä»…è¿”å›å¸ƒå°” true æ‰æ‹¦æˆªè¯¥æ¡å¹¶åœæ­¢åç»­è®¢é˜…ï¼›false/nil æˆ–å›è°ƒé”™è¯¯ç»§ç»­åç»­è®¢é˜…å’Œé»˜è®¤æ»šåŠ¨ã€‚
 ---@param callback LuaMouseWheelCallback
----@return LuaEventHandle handle @µ÷ÓÃ handle:Unregister() ×¢Ïú
+---@return LuaEventHandle handle @è°ƒç”¨ handle:Unregister() æ³¨é”€
 function WinMgr.OnMouseWheel(callback) end
 
----@param fullPacket string @ÍêÕû·â°ü£»Î´ÒÔ \n ½áÎ²Ê±×Ô¶¯²¹Æë
+---@param fullPacket string @å®Œæ•´å°åŒ…ï¼›æœªä»¥ \n ç»“å°¾æ—¶è‡ªåŠ¨è¡¥é½
 ---@return integer result
 function WinMgr.SendPacket(fullPacket) end
 
----@param head string @Ğ­ÒéÍ·
----@param ... LuaPacketData @°´¿Õ¸ñÆ´½Ó£»integer Ê¹ÓÃ 62 ½øÖÆ±àÂë£¬string Ê¹ÓÃ nrproto ×Ö·û´®×ªÒå£»Ä©Î²×Ô¶¯²¹ \n
+---@param head string @åè®®å¤´
+---@param ... LuaPacketData @æŒ‰ç©ºæ ¼æ‹¼æ¥ï¼›integer ä½¿ç”¨ 62 è¿›åˆ¶ç¼–ç ï¼Œstring ä½¿ç”¨ nrproto å­—ç¬¦ä¸²è½¬ä¹‰ï¼›æœ«å°¾è‡ªåŠ¨è¡¥ \n
 ---@return integer result
 function WinMgr.SendPacket(head, ...) end
 
 ---@param seNo integer @0..500
----@param panX integer @Ä¬ÈÏ 320
----@return integer result @0 ³É¹¦£¬-1 Ê§°Ü
+---@param panX integer @é»˜è®¤ 320
+---@return integer result @0 æˆåŠŸï¼Œ-1 å¤±è´¥
 function WinMgr.PlaySe(seNo, panX) end
 
----@param bgmNo integer @bin\bgm\bgm.cf µÚ¶şÁĞ BGM ºÅ
----@return integer result @1 ³É¹¦£¬·Ç 1 Ê§°Ü
+---@param bgmNo integer @bin\bgm\bgm.cf ç¬¬äºŒåˆ— BGM å·
+---@return integer result @1 æˆåŠŸï¼Œé 1 å¤±è´¥
 function WinMgr.LoadAndPlayBGM(bgmNo) end
 
----@param type integer @¹Ì¶¨ BGM ÀàĞÍ£º0 »ò 1
----@param repeats integer @ÖØ¸´´ÎÊı£¬´«¸øÔ­¿Í»§¶Ë
----@return integer result @1 ³É¹¦£¬·Ç 1 Ê§°Ü
+---@param type integer @å›ºå®š BGM ç±»å‹ï¼š0 æˆ– 1
+---@param repeats integer @é‡å¤æ¬¡æ•°ï¼Œä¼ ç»™åŸå®¢æˆ·ç«¯
+---@return integer result @1 æˆåŠŸï¼Œé 1 å¤±è´¥
 function WinMgr.PlayFixedBGM(type, repeats) end
 
 ---@alias LuaBGMMode 'replace'|'takeover'|'independent'
 ---@alias LuaBGMState 'playing'|'stopped'|'finished'|'replaced'
 
 ---@class LuaBGMFileOptions
----@field mode LuaBGMMode @±ØÌî£»replace/takeover ¹²ÓÃÇ°Ì¨£¬independent ¶ÀÁ¢»ìÒô
----@field loop boolean @±ØÌî£»true ÎŞÏŞÑ­»·£¬false ²¥·ÅÒ»´Î
+---@field mode LuaBGMMode @å¿…å¡«ï¼›replace/takeover å…±ç”¨å‰å°ï¼Œindependent ç‹¬ç«‹æ··éŸ³
+---@field loop boolean @å¿…å¡«ï¼›true æ— é™å¾ªç¯ï¼Œfalse æ’­æ”¾ä¸€æ¬¡
 
----ÎÄ¼şÒôÀÖÎÈ¶¨¾ä±ú£»GC Í£Ö¹²¥·Å²¢ÊÍ·Å×´Ì¬£¬Ö±½Óµ÷ÓÃ WinMgr Ê±Ğè×ÔĞĞ³ÖÓĞ¡£
+---æ–‡ä»¶éŸ³ä¹ç¨³å®šå¥æŸ„ï¼›GC åœæ­¢æ’­æ”¾å¹¶é‡Šæ”¾çŠ¶æ€ï¼Œç›´æ¥è°ƒç”¨ WinMgr æ—¶éœ€è‡ªè¡ŒæŒæœ‰ã€‚
 ---@class LuaBGMHandle
 
----ÃİµÈÍ£Ö¹µ±Ç°¾ä±ú£»²»»áÍ£Ö¹ºóĞøÌæ»»ËüµÄĞÂ¾ä±ú£¬ÒÑ½áÊø×´Ì¬±£³Ö²»±ä¡£
+---å¹‚ç­‰åœæ­¢å½“å‰å¥æŸ„ï¼›ä¸ä¼šåœæ­¢åç»­æ›¿æ¢å®ƒçš„æ–°å¥æŸ„ï¼Œå·²ç»“æŸçŠ¶æ€ä¿æŒä¸å˜ã€‚
 ---@return boolean success @true
 function LuaBGMHandle:Stop() end
 
----@return LuaBGMState state @playing ²¥·ÅÖĞ£»stopped ÒÑÍ£Ö¹£»finished ×ÔÈ»½áÊø£»replaced ±»Ìæ»»
+---@return LuaBGMState state @playing æ’­æ”¾ä¸­ï¼›stopped å·²åœæ­¢ï¼›finished è‡ªç„¶ç»“æŸï¼›replaced è¢«æ›¿æ¢
 function LuaBGMHandle:GetState() end
 
----²¥·Å WAV¡¢MP3 »ò Ogg Vorbis£»¸úËæÓÎÏ·ÒôÀÖ¿ª¹ØÓëÒôÁ¿£¬¾²ÒôÊ±²¥·Å½ø¶È¼ÌĞø¡£
----replace/takeover ÒÖÖÆ³¡¾°ÒôÀÖÊä³ö²¢Ìæ»»¾ÉÇ°Ì¨ÎÄ¼şÒôÀÖ£»½áÊøÊ±»Ö¸´µ±Ç°³¡¾°ÒôÀÖÊä³ö¡£
----replace »á±»ºóĞøÊµ¼Ê³¡¾°ÇĞÇú/Í£Ö¹Ìæ»»£»takeover ±£³Ö½Ó¹Ü¡£independent Óë³¡¾°¼°ÆäËûÎÄ¼şÒôÀÖ²¢ĞĞ¡£
----²ÎÊıÀàĞÍ¡¢mode »ò loop ´íÎóÅ×³ö Lua ´íÎó£»Â·¾¶¡¢×ÊÔ´»òÉè±¸Ê§°Ü·µ»Ø nil, err¡£
----@param path string @luaUI/audio ÄÚµÄ GBK Ïà¶ÔÂ·¾¶£»²»½ÓÊÜ¾ø¶ÔÂ·¾¶»òÔ½³ö¸ÃÄ¿Â¼µÄÂ·¾¶
+---æ’­æ”¾ WAVã€MP3 æˆ– Ogg Vorbisï¼›è·Ÿéšæ¸¸æˆéŸ³ä¹å¼€å…³ä¸éŸ³é‡ï¼Œé™éŸ³æ—¶æ’­æ”¾è¿›åº¦ç»§ç»­ã€‚
+---replace/takeover æŠ‘åˆ¶åœºæ™¯éŸ³ä¹è¾“å‡ºå¹¶æ›¿æ¢æ—§å‰å°æ–‡ä»¶éŸ³ä¹ï¼›ç»“æŸæ—¶æ¢å¤å½“å‰åœºæ™¯éŸ³ä¹è¾“å‡ºã€‚
+---replace ä¼šè¢«åç»­å®é™…åœºæ™¯åˆ‡æ›²/åœæ­¢æ›¿æ¢ï¼›takeover ä¿æŒæ¥ç®¡ã€‚independent ä¸åœºæ™¯åŠå…¶ä»–æ–‡ä»¶éŸ³ä¹å¹¶è¡Œã€‚
+---å‚æ•°ç±»å‹ã€mode æˆ– loop é”™è¯¯æŠ›å‡º Lua é”™è¯¯ï¼›è·¯å¾„ã€èµ„æºæˆ–è®¾å¤‡å¤±è´¥è¿”å› nil, errã€‚
+---@param path string @luaUI/audio å†…çš„ GBK ç›¸å¯¹è·¯å¾„ï¼›ä¸æ¥å—ç»å¯¹è·¯å¾„æˆ–è¶Šå‡ºè¯¥ç›®å½•çš„è·¯å¾„
 ---@param options LuaBGMFileOptions
----@return LuaBGMHandle|nil handle @³É¹¦·µ»Ø¾ä±ú
----@return string|nil err @³É¹¦Îª nil£»Ê§°ÜÎª´íÎóËµÃ÷
+---@return LuaBGMHandle|nil handle @æˆåŠŸè¿”å›å¥æŸ„
+---@return string|nil err @æˆåŠŸä¸º nilï¼›å¤±è´¥ä¸ºé”™è¯¯è¯´æ˜
 function WinMgr.PlayBGMFile(path, options) end
 
 ---@param msg string
 function WinMgr.CliSendMsg(msg) end
 
 ---@param msg string
----@param color integer @Ä¬ÈÏ 0
+---@param color integer @é»˜è®¤ 0
 function WinMgr.CliSendMsg(msg, color) end
 
 ---@param msg string
----@param color integer @Ä¬ÈÏ 0
----@param font integer @Ä¬ÈÏ 0
+---@param color integer @é»˜è®¤ 0
+---@param font integer @é»˜è®¤ 0
 function WinMgr.CliSendMsg(msg, color, font) end
 
 ---@param msg string
----@param color integer @Ä¬ÈÏ 0
----@param font integer @Ä¬ÈÏ 0
+---@param color integer @é»˜è®¤ 0
+---@param font integer @é»˜è®¤ 0
 ---@param sender string|nil
 function WinMgr.CliSendMsg(msg, color, font, sender) end
 
@@ -656,15 +656,3 @@ function WinMgr.NrEncodeString(value) end
 ---@param value string
 ---@return string decoded
 function WinMgr.NrDecodeString(value) end
-
--- ============================================================
--- 2026-12-01 ĞÂÔö
--- ============================================================
-
----¶ÁÈ¡µ±Ç°ÀÛ¼ÆµÄÊó±ê¹öÂÖÔöÁ¿£¬²»Ïû·Ñ£¨Öµ±£Áôµ½ ConsumeMouseWheelDelta ±»µ÷ÓÃ£©
----Ò»µµ¹öÂÖÎª 120£¬ÕıÊıÏòÉÏ¡¢¸ºÊıÏòÏÂ£»ÓëÔ­ÉúÁĞ±í/µØÍ¼¹²ÓÃÍ¬Ò»·İÀÛ¼ÆÁ¿
----@return integer delta
-function WinMgr.PeekMouseWheelDelta() end
-
----Çå¿ÕÀÛ¼ÆµÄÊó±ê¹öÂÖÔöÁ¿£¬±íÊ¾±¾´Î¹öÂÖÒÑ±»µ±Ç°´°¿ÚÏû·Ñ
-function WinMgr.ConsumeMouseWheelDelta() end
