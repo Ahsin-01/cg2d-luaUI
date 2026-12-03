@@ -303,6 +303,7 @@ end
 |---|---|
 | `Player.GetByAccount(account)` | 按 GBK 账号精确匹配；空账号不匹配，重名返回宿主顺序中第一个可读取会话 |
 | `Player.GetByIndex(index)` | 按宿主会话顺序查询，从 1 起算；移除会话后后续索引前移 |
+| `Player.GetBySessionId(sessionId)` | 按窗口或场景变化事件的稳定会话 ID 查询，不受会话切换或列表前移影响 |
 | `Player.SessionCount` | 实时数字属性，包含登录中及未关闭的断线会话；无需括号 |
 
 查询无匹配、数据未就绪或会话正在关闭时返回 `nil`；索引越界或非整数也返回 `nil`。
@@ -325,6 +326,7 @@ end
 
 | 字段 | 类型 | 含义 |
 |---|---|---|
+| `sessionId` | integer | 所属会话的稳定 ID，与窗口及场景变化事件一致；自动战斗回调中的玩家对象同样提供 |
 | `account` | string | 该会话账号，GBK 字符串；未设置为空串 |
 | `charSide` | integer | 原角色槽：0 左侧、1 右侧，与查询接口的 1 起算索引不同 |
 | `serverIndex` | integer | 原服务器索引，从 0 起算，未选择为 -1 |
@@ -337,6 +339,50 @@ end
 查询对象的 `items`、`Items`、`itemList` 返回全部 28 槽值快照，空槽 `use=false`；已取得的快照保持原值，需要刷新时重新读取列表。`petList`、`skillList` 及子技能列表保留原槽位，空槽为 `nil`。
 
 查询不会切换当前会话，也不会改变其他 Lua 操作接口所属的会话。
+
+### 窗口所属玩家
+
+原生与 Lua 扩展窗口均可读取 `window.sessionId`。这是只读的稳定会话 ID，仅在本次客户端进程内使用，不是列表索引或永久角色编号。窗口失效或所属会话已移除时返回 `nil`；不能通过直接赋值、创建参数或 `Set` 改写。
+
+```lua
+-- window 为 FindWindow、NewWindow 或窗口回调取得的对象。
+local id = window and window.sessionId
+local player = id and Player.GetBySessionId(id)
+if player then
+    print(player.account, player.name, player.hp)
+end
+```
+
+`GetBySessionId` 未匹配、传入非整数或对应玩家数据尚不可读时返回 `nil`。它使用点号调用，参数应为数字；窗口有效也不代表玩家数据已就绪。
+
+### 事件所属会话与关闭回收
+
+事件按注册它的 Lua 所属会话过滤，只收到该会话的事件。场景变化回调在末尾追加 `sessionId`，其他事件参数保持；Module 的同名代理保留相同参数：
+
+| 事件 | 回调参数 |
+|---|---|
+| `OnSceneStateChanged` | `sceneType, sceneState, sessionId` |
+| `OnWindowOpen` / `OnWindowClose` | `winId` |
+| `OnWindowFocusChanged` | `focusWinId, blurWinId` |
+| `OnMouseWheel` | `x, y, delta` |
+| `OnChatMessage` | `message` |
+
+场景变化的 `sessionId` 来自事件所属会话，与 `window.sessionId` 含义一致，不受前台会话切换影响。前两个参数顺序不变，旧双参数回调继续可用；玩家数据尚未就绪时查询仍可能返回 `nil`。
+
+```lua
+self:onSceneStateChanged(function(sceneType, sceneState, sessionId)
+    local player = Player.GetBySessionId(sessionId)
+    if player then
+        print(sessionId, player.account, sceneType, sceneState)
+    end
+end)
+```
+
+直接使用 `WinMgr.OnSceneStateChanged` 时回调参数相同，须自行持有并注销事件句柄。
+
+新窗口事件中可通过 `WinMgr.FindWindow(winId)` 取得窗口，再读取 `window.sessionId`。关闭事件中的窗口可能已经失效，不能依赖此时查窗口取得会话 ID。
+
+每个会话有独立的 UI 与战斗两套 Lua 虚拟机。关闭会话时，客户端先注销事件、释放回调引用，清理 Lua 扩展窗口及原生窗口的 Lua 绑定，再关闭两套虚拟机并移除会话，不影响其他会话的 Lua。其他仍存活会话持有的该玩家引用随后读取字段会返回 `nil`。
 
 ## 文件音乐
 

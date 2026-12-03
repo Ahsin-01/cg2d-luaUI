@@ -73,6 +73,7 @@
 
 ---玩家实时数据，只读；所属会话关闭后，已保存引用的字段返回 nil。
 ---@class PlayerDataVal
+---@field sessionId integer|nil @只读；所属会话的稳定 ID，与窗口及场景变化事件一致；会话关闭后为 nil
 ---@field account string @账号，GBK 字符串；未设置为空串
 ---@field charSide integer @角色槽：0 左侧，1 右侧
 ---@field serverIndex integer @原服务器索引，从 0 起算；未选择为 -1
@@ -172,6 +173,11 @@ function Player.GetByAccount(account) end
 ---@param index integer @从 1 起算，范围为 1..Player.SessionCount
 ---@return PlayerDataVal|nil player @越界、非整数或数据未就绪、正在关闭时返回 nil
 function Player.GetByIndex(index) end
+
+---按稳定会话 ID 查询，不受前台切换或其他会话关闭后的列表前移影响。
+---@param sessionId integer @来自 window.sessionId 或场景变化回调第三参；仅标识本次进程内的会话，不是列表索引或永久角色编号
+---@return PlayerDataVal|nil player @未匹配、非整数或数据未就绪、正在关闭时返回 nil
+function Player.GetBySessionId(sessionId) end
 
 ---@class GraphicInfo
 ---@field seqNo integer @图形全局索引

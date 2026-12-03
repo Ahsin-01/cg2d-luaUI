@@ -15,6 +15,7 @@
 ---@field valid boolean @窗口引用是否仍有效
 ---@field id integer @窗口 ID
 ---@field winId integer @窗口 ID，同 id
+---@field sessionId integer|nil @只读；所属会话的稳定 ID，可传给 Player.GetBySessionId；窗口失效时为 nil
 ---@field state integer @只读窗口状态
 ---@field category integer @窗口类别，按有符号 8 位保存；支持读取、Set 和直接赋值
 ---@field visible boolean @窗口是否可见
@@ -112,7 +113,7 @@ function LuaEventHandle:Unregister() end
 ---@alias LuaPacketData string|integer
 ---@alias LuaKeyPressCallback fun()
 ---@alias LuaMouseWheelCallback fun(x: integer, y: integer, delta: integer): boolean|nil @x/y 为消息发生时的游戏坐标；delta 正上负下，常见一格 120；仅 true 拦截
----@alias LuaSceneStateChangedCallback fun(sceneType: integer, sceneState: integer)
+---@alias LuaSceneStateChangedCallback fun(sceneType: integer, sceneState: integer, sessionId: integer) @仅所属会话的事件；sessionId 可传给 Player.GetBySessionId
 
 ---@alias LuaVkList integer|integer[]
 

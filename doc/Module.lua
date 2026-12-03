@@ -35,7 +35,7 @@
 
 ---@alias ModuleCleanupCallback fun(module: ModuleBase)
 ---@alias ModuleDisposer fun(resource: any, module: ModuleBase)
----@alias ModuleSceneStateChangedCallback fun(sceneType: integer, sceneState: integer)
+---@alias ModuleSceneStateChangedCallback fun(sceneType: integer, sceneState: integer, sessionId: integer) @仅所属会话的事件；sessionId 可传给 Player.GetBySessionId
 ---@alias ModuleWindowFocusChangedCallback fun(focusWinId: integer, blurWinId: integer)
 ---@alias ModuleWindowOpenCallback fun(winId: integer)
 ---@alias ModuleWindowCloseCallback fun(winId: integer)
