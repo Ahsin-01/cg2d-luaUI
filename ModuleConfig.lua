@@ -1,5 +1,7 @@
+--/*baseModule*/
 ModuleSystem:loadModule('manage')
 ModuleSystem:loadModule('combox')
-ModuleSystem:loadModule('help_bar')
+--/*systemModule*/
+ModuleSystem:loadModule('autobattle')
+--/*userModule*/
 ModuleSystem:loadModule('demo')
-ModuleSystem:loadModule('copilot')
