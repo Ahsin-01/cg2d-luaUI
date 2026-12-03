@@ -71,7 +71,14 @@
 ---@field canUse boolean @战斗中是否可用
 ---@field techList (LuaPlayerSkillTech|nil)[] @技能等级列表
 
----@class PlayerModule
+---玩家实时数据，只读；所属会话关闭后，已保存引用的字段返回 nil。
+---@class PlayerDataVal
+---@field account string @账号，GBK 字符串；未设置为空串
+---@field charSide integer @角色槽：0 左侧，1 右侧
+---@field serverIndex integer @原服务器索引，从 0 起算；未选择为 -1
+---@field isLogin boolean @角色已进入地图或战斗，且收发启用、未标记断线；登录和选角阶段为 false
+---@field sceneType integer @当前场景类型原值，9 地图、10 战斗
+---@field sceneState integer @当前场景子状态原值
 ---@field mapX integer @动态角色地图 X
 ---@field mapY integer @动态角色地图 Y
 ---@field floor integer @动态当前楼层
@@ -149,8 +156,22 @@
 ---@field poolGoldLimit2 integer @银行金币上限 2
 ---@field isInjury boolean @是否受伤
 
+---多会话玩家查询表；不再支持 Player.hp 等直接属性或小写别名。
+---@class PlayerModule
+---@field SessionCount integer @实时会话总数，含登录中和未关闭的断线会话
+
 ---@type PlayerModule
 Player = Player or {}
+
+---按账号精确匹配；重名返回宿主顺序中第一个可读取会话。
+---@param account string @GBK 账号；空账号不匹配
+---@return PlayerDataVal|nil player @不存在或数据未就绪、正在关闭时返回 nil
+function Player.GetByAccount(account) end
+
+---按宿主会话集合顺序查询；移除会话后后续索引前移，已取得对象仍绑定原会话。
+---@param index integer @从 1 起算，范围为 1..Player.SessionCount
+---@return PlayerDataVal|nil player @越界、非整数或数据未就绪、正在关闭时返回 nil
+function Player.GetByIndex(index) end
 
 ---@class GraphicInfo
 ---@field seqNo integer @图形全局索引

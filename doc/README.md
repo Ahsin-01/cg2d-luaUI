@@ -269,6 +269,51 @@ shapes 支持 line、rect、rectBorder、circle、circleBorder、path、pathBorder，坐标
 | 地图 | 10 | MAP=10 |
 | 滚动容器 | 11 | SCROLL_VIEW=11 |
 
+## 多会话玩家数据
+
+本节按 2026-12-03 客户端源码更新；接口补全见 `Global.lua`。
+
+`Player` 是查询 table，查询结果是 `PlayerDataVal` userdata。使用点号调用，不再支持 `Player.hp` 等直接属性或小写 `player` 别名。
+
+| 接口 | 含义 |
+|---|---|
+| `Player.GetByAccount(account)` | 按 GBK 账号精确匹配；空账号不匹配，重名返回宿主顺序中第一个可读取会话 |
+| `Player.GetByIndex(index)` | 按宿主会话顺序查询，从 1 起算；移除会话后后续索引前移 |
+| `Player.SessionCount` | 实时数字属性，包含登录中及未关闭的断线会话；无需括号 |
+
+查询无匹配、数据未就绪或会话正在关闭时返回 `nil`；索引越界或非整数也返回 `nil`。
+
+```lua
+local p = Player.GetByAccount('account01')
+if p and p.isLogin then
+    print(p.name, p.hp, p.maxHp, p.sceneType, p.sceneState)
+end
+
+for i = 1, Player.SessionCount do
+    local current = Player.GetByIndex(i)
+    if current then
+        print(current.account, current.charSide, current.serverIndex, current.isLogin)
+    end
+end
+```
+
+`PlayerDataVal` 保留 `name`、`hp`、`mapX`、`items`、`petList`、`skillList` 等玩家字段，并新增：
+
+| 字段 | 类型 | 含义 |
+|---|---|---|
+| `account` | string | 该会话账号，GBK 字符串；未设置为空串 |
+| `charSide` | integer | 原角色槽：0 左侧、1 右侧，与查询接口的 1 起算索引不同 |
+| `serverIndex` | integer | 原服务器索引，从 0 起算，未选择为 -1 |
+| `isLogin` | boolean | 角色已进入地图或战斗，且收发启用、未标记断线；登录、选角、入场加载、登出和断线阶段为 false |
+| `sceneType` | integer | 当前场景类型原值，9 为地图、10 为战斗 |
+| `sceneState` | integer | 当前场景子状态原值 |
+
+玩家及宠物、技能、子技能引用绑定原会话，读取时取得对应会话的实时数据；关闭会话后，已保存引用的字段返回 `nil`，不会因索引前移改指其他玩家。数据字段只读。
+
+查询对象的 `items`、`Items`、`itemList` 返回全部 28 槽值快照，空槽 `use=false`；已取得的快照保持原值，需要刷新时重新读取列表。`petList`、`skillList` 及子技能列表保留原槽位，空槽为 `nil`。
+
+查询不会切换当前会话，也不会改变其他 Lua 操作接口所属的会话。
+
 ## 文件音乐
 
 `WinMgr.PlayBGMFile(path, options)` 支持 WAV、MP3、Ogg Vorbis。path 是 `luaUI/audio` 内的 GBK 相对路径，不接受绝对路径或越出资源目录的路径；`mode` 和布尔值 `loop` 均必填，没有默认值。
