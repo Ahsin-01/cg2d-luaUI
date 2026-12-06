@@ -1,204 +1,206 @@
 ---@class LuaPlayerItem
----@field use boolean @ÊÇ·ñÊ¹ÓÃÖĞ
----@field name string @ÎïÆ·Ãû³Æ
----@field memo string @ÎïÆ·±¸×¢
----@field desc string[] @ÎïÆ·ËµÃ÷£¬Ã¿ÏîÒ»ĞĞ
----@field descLine integer @ËµÃ÷ĞĞÊı
----@field color integer @ÎïÆ·ÑÕÉ«
----@field imageNo integer @Í¼ºÅ
----@field lv integer @µÈ¼¶
----@field itemId integer @ÎïÆ· ID
----@field count integer @ÊıÁ¿
----@field itemType integer @ÎïÆ·ÀàĞÍ
----@field canUseInField integer @¿É·ñÔÚµØÍ¼Ê¹ÓÃ
----@field battleUseFlag integer @Õ½¶·Ê¹ÓÃ±ê¼Ç
----@field target integer @Ä¿±ê±ê¼Ç
----@field flag integer @ÎïÆ·±ê¼Ç
----@field hasDesc boolean @ÊÇ·ñÓĞËµÃ÷
+---@field use boolean @æ˜¯å¦ä½¿ç”¨ä¸­
+---@field name string @ç‰©å“åç§°
+---@field memo string @ç‰©å“å¤‡æ³¨
+---@field desc string[] @ç‰©å“è¯´æ˜ï¼Œæ¯é¡¹ä¸€è¡Œ
+---@field descLine integer @è¯´æ˜è¡Œæ•°
+---@field color integer @ç‰©å“é¢œè‰²
+---@field imageNo integer @å›¾å·
+---@field lv integer @ç­‰çº§
+---@field itemId integer @ç‰©å“ ID
+---@field count integer @æ•°é‡
+---@field itemType integer @ç‰©å“ç±»å‹
+---@field canUseInField integer @å¯å¦åœ¨åœ°å›¾ä½¿ç”¨
+---@field battleUseFlag integer @æˆ˜æ–—ä½¿ç”¨æ ‡è®°
+---@field target integer @ç›®æ ‡æ ‡è®°
+---@field flag integer @ç‰©å“æ ‡è®°
+---@field hasDesc boolean @æ˜¯å¦æœ‰è¯´æ˜
 
 ---@class LuaPlayerPetTech
----@field use boolean @ÊÇ·ñÊ¹ÓÃÖĞ
----@field name string @¼¼ÄÜÃû³Æ
----@field desc string @¼¼ÄÜËµÃ÷
----@field fp integer @ÏûºÄ FP
----@field techId integer @¼¼ÄÜ ID
----@field seqNo integer @ĞòºÅ
----@field field integer @Î´Öª×Ö¶Î
----@field target integer @Ä¿±ê±ê¼Ç
----@field canUse boolean @Õ½¶·ÖĞÊÇ·ñ¿ÉÓÃ
----@field index integer @³èÎï¼¼ÄÜË÷Òı
+---@field use boolean @æ˜¯å¦ä½¿ç”¨ä¸­
+---@field name string @æŠ€èƒ½åç§°
+---@field desc string @æŠ€èƒ½è¯´æ˜
+---@field fp integer @æ¶ˆè€— FP
+---@field techId integer @æŠ€èƒ½ ID
+---@field seqNo integer @åºå·
+---@field field integer @æœªçŸ¥å­—æ®µ
+---@field target integer @ç›®æ ‡æ ‡è®°
+---@field canUse boolean @æˆ˜æ–—ä¸­æ˜¯å¦å¯ç”¨
+---@field index integer @å® ç‰©æŠ€èƒ½ç´¢å¼•
 
 ---@class LuaPlayerPet
----@field use boolean @ÊÇ·ñÊ¹ÓÃÖĞ
----@field lv integer @µÈ¼¶
----@field name string @³èÎïÃû³Æ
----@field imageNo integer @Í¼ºÅ
----@field userPetName string @×Ô¶¨Òå³èÎïÃû
----@field injury integer @ÊÜÉË
----@field exp integer @µ±Ç°¾­Ñé
----@field nextExp integer @ÏÂ¼¶¾­Ñé
----@field petBattleState integer @Õ½¶·×´Ì¬
----@field hp integer @µ±Ç° HP
----@field maxHp integer @×î´ó HP
----@field fp integer @µ±Ç° FP
----@field maxFp integer @×î´ó FP
----@field loyalty integer @ÖÒ³Ï
----@field seqNo integer @ĞòºÅ
----@field tribe integer @ÖÖ×å
----@field techList (LuaPlayerPetTech|nil)[] @³èÎï¼¼ÄÜÁĞ±í
+---@field use boolean @æ˜¯å¦ä½¿ç”¨ä¸­
+---@field lv integer @ç­‰çº§
+---@field name string @å® ç‰©åç§°
+---@field imageNo integer @å›¾å·
+---@field userPetName string @è‡ªå®šä¹‰å® ç‰©å
+---@field injury integer @å—ä¼¤
+---@field exp integer @å½“å‰ç»éªŒ
+---@field nextExp integer @ä¸‹çº§ç»éªŒ
+---@field petBattleState integer @æˆ˜æ–—çŠ¶æ€
+---@field hp integer @å½“å‰ HP
+---@field maxHp integer @æœ€å¤§ HP
+---@field fp integer @å½“å‰ FP
+---@field maxFp integer @æœ€å¤§ FP
+---@field loyalty integer @å¿ è¯š
+---@field seqNo integer @åºå·
+---@field tribe integer @ç§æ—
+---@field techList (LuaPlayerPetTech|nil)[] @å® ç‰©æŠ€èƒ½åˆ—è¡¨
 
 ---@class LuaPlayerSkillTech
----@field reqLv integer @ĞèÇóµÈ¼¶
----@field field integer @Î´Öª×Ö¶Î
----@field name string @¼¼ÄÜÃû³Æ
----@field use boolean @ÊÇ·ñÊ¹ÓÃÖĞ
----@field target integer @Ä¿±ê±ê¼Ç
----@field desc string @¼¼ÄÜËµÃ÷
----@field canUse boolean @Õ½¶·ÖĞÊÇ·ñ¿ÉÓÃ
----@field fp integer @ÏûºÄ FP
+---@field reqLv integer @éœ€æ±‚ç­‰çº§
+---@field field integer @æœªçŸ¥å­—æ®µ
+---@field name string @æŠ€èƒ½åç§°
+---@field use boolean @æ˜¯å¦ä½¿ç”¨ä¸­
+---@field target integer @ç›®æ ‡æ ‡è®°
+---@field desc string @æŠ€èƒ½è¯´æ˜
+---@field canUse boolean @æˆ˜æ–—ä¸­æ˜¯å¦å¯ç”¨
+---@field fp integer @æ¶ˆè€— FP
 
 ---@class LuaPlayerSkill
----@field lv integer @µÈ¼¶
----@field name string @¼¼ÄÜÃû³Æ
----@field exp integer @µ±Ç°¾­Ñé
----@field nextExp integer @ÏÂ¼¶¾­Ñé
----@field seqNo integer @ĞòºÅ
----@field maxLv integer @×î´óµÈ¼¶
----@field skillId integer @¼¼ÄÜ ID
----@field fpReduce integer @FP ¼õÃâ
----@field reqSlot integer @ĞèÇó¼¼ÄÜ¸ñ
----@field index integer @¼¼ÄÜË÷Òı
----@field canUse boolean @Õ½¶·ÖĞÊÇ·ñ¿ÉÓÃ
----@field techList (LuaPlayerSkillTech|nil)[] @¼¼ÄÜµÈ¼¶ÁĞ±í
+---@field lv integer @ç­‰çº§
+---@field name string @æŠ€èƒ½åç§°
+---@field exp integer @å½“å‰ç»éªŒ
+---@field nextExp integer @ä¸‹çº§ç»éªŒ
+---@field seqNo integer @åºå·
+---@field maxLv integer @æœ€å¤§ç­‰çº§
+---@field skillId integer @æŠ€èƒ½ ID
+---@field fpReduce integer @FP å‡å…
+---@field reqSlot integer @éœ€æ±‚æŠ€èƒ½æ ¼
+---@field index integer @æŠ€èƒ½ç´¢å¼•
+---@field canUse boolean @æˆ˜æ–—ä¸­æ˜¯å¦å¯ç”¨
+---@field techList (LuaPlayerSkillTech|nil)[] @æŠ€èƒ½ç­‰çº§åˆ—è¡¨
 
----Íæ¼ÒÊµÊ±Êı¾İ£¬Ö»¶Á£»ËùÊô»á»°¹Ø±Õºó£¬ÒÑ±£´æÒıÓÃµÄ×Ö¶Î·µ»Ø nil¡£
+---ç©å®¶å®æ—¶æ•°æ®å­—æ®µåªè¯»ï¼›æ‰€å±ä¼šè¯å…³é—­åï¼Œå·²ä¿å­˜å¼•ç”¨çš„å­—æ®µè¿”å› nilã€‚
 ---@class PlayerDataVal
----@field sessionId integer|nil @Ö»¶Á£»ËùÊô»á»°µÄÎÈ¶¨ ID£¬Óë´°¿Ú¼°³¡¾°±ä»¯ÊÂ¼şÒ»ÖÂ£»»á»°¹Ø±ÕºóÎª nil
----@field account string @ÕËºÅ£¬GBK ×Ö·û´®£»Î´ÉèÖÃÎª¿Õ´®
----@field charSide integer @½ÇÉ«²Û£º0 ×ó²à£¬1 ÓÒ²à
----@field serverIndex integer @Ô­·şÎñÆ÷Ë÷Òı£¬´Ó 0 ÆğËã£»Î´Ñ¡ÔñÎª -1
----@field isLogin boolean @½ÇÉ«ÒÑ½øÈëµØÍ¼»òÕ½¶·£¬ÇÒÊÕ·¢ÆôÓÃ¡¢Î´±ê¼Ç¶ÏÏß£»µÇÂ¼ºÍÑ¡½Ç½×¶ÎÎª false
----@field sceneType integer @µ±Ç°³¡¾°ÀàĞÍÔ­Öµ£¬9 µØÍ¼¡¢10 Õ½¶·
----@field sceneState integer @µ±Ç°³¡¾°×Ó×´Ì¬Ô­Öµ
----@field mapX integer @¶¯Ì¬½ÇÉ«µØÍ¼ X
----@field mapY integer @¶¯Ì¬½ÇÉ«µØÍ¼ Y
----@field floor integer @¶¯Ì¬µ±Ç°Â¥²ã
----@field mapId integer @¶¯Ì¬µ±Ç°µØÍ¼ ID
----@field tribeType integer @ÖÖ×åÀàĞÍ
----@field lv integer @µÈ¼¶
----@field rebirth integer @×ªÉú´ÎÊı
----@field feverTime integer @´ò¿¨Ê±¼ä
----@field enableFever integer @ÊÇ·ñÆôÓÃ´ò¿¨
----@field hp integer @µ±Ç° HP
----@field maxHp integer @×î´ó HP
----@field fp integer @µ±Ç° FP
----@field maxFp integer @×î´ó FP
----@field exp integer @µ±Ç°¾­Ñé
----@field nextExp integer @ÏÂ¼¶¾­Ñé
----@field vit integer @ÌåÁ¦
----@field str integer @Á¦Á¿
----@field tough integer @Ç¿¶È
----@field quick integer @ËÙ¶È
----@field magic integer @Ä§·¨
----@field stamina integer @ÄÍÁ¦
----@field dex integer @ÁéÇÉ
----@field intelligence integer @ÖÇÁ¦
----@field atk integer @¹¥»÷
----@field def integer @·ÀÓù
----@field agi integer @Ãô½İ
----@field magicPower integer @Ä§¹¥
----@field recovery integer @»Ø¸´
----@field charm integer @÷ÈÁ¦
----@field modAttack integer @ĞŞÕı¹¥»÷
----@field modDefence integer @ĞŞÕı·ÀÓù
----@field fame integer @ÉùÍû
----@field posion integer @ÖĞ¶¾
----@field sleep integer @Ë¯Ãß
----@field stone integer @Ê¯»¯
----@field drunk integer @¾Æ×í
----@field confusion integer @»ìÂÒ
----@field amnesia integer @ÒÅÍü
----@field critical integer @±ØÉ±
----@field counter integer @·´»÷
----@field hitrate integer @ÃüÖĞ
----@field avoid integer @ÉÁ±Ü
----@field attrs integer[] @ÊôĞÔÖµ
----@field injury integer @ÊÜÉË
----@field penalty integer @³Í·£
----@field gold integer @½ğ±Ò
----@field title integer @³ÆºÅ
----@field duelPoint integer @¾ö¶·µã
----@field name string @½ÇÉ«Ãû
----@field ownTitle string @ÓµÓĞ³ÆºÅ
----@field customTitle string @×Ô¶¨Òå³ÆºÅ
----@field familyTitle string @¼Ò×å³ÆºÅ
----@field totalSkillSlot integer @¼¼ÄÜ¸ñÊıÁ¿
----@field walkSpeed integer @ĞĞ×ßËÙ¶È
----@field rideStepCount integer @Æï³Ë²½Êı
----@field imageNo integer @Í¼ºÅ
----@field faceImage integer @Í·ÏñÍ¼ºÅ
----@field ojbIndex integer @¶ÔÏóË÷Òı
----@field dir integer @·½Ïò
----@field mapActionFlag integer @µØÍ¼¶¯×÷±ê¼Ç
----@field partyMode integer @¶ÓÎéÄ£Ê½
----@field charActionState integer @½ÇÉ«¶¯×÷×´Ì¬
----@field actionEffectNo integer @¶¯×÷Ğ§¹û±àºÅ
----@field switchFlags integer @¿ª¹Ø±ê¼Ç
----@field battlePosition integer @Õ½¶·Î»ÖÃ
----@field items LuaPlayerItem[] @ÎïÆ·ÁĞ±í
----@field Items LuaPlayerItem[] @items ±ğÃû
----@field itemList LuaPlayerItem[] @items ±ğÃû
----@field petList (LuaPlayerPet|nil)[] @³èÎïÁĞ±í
----@field skillList (LuaPlayerSkill|nil)[] @¼¼ÄÜÁĞ±í
----@field familyTitle2 string @¼Ò×å³ÆºÅ 2
----@field crystal integer @Ë®¾§
----@field goldLimit integer @½ğ±ÒÉÏÏŞ
----@field poolGoldLimit integer @ÒøĞĞ½ğ±ÒÉÏÏŞ
----@field poolGoldLimit2 integer @ÒøĞĞ½ğ±ÒÉÏÏŞ 2
----@field isInjury boolean @ÊÇ·ñÊÜÉË
+---@field isActive boolean|nil @åªè¯»ï¼›æ‰€å±ä¼šè¯æ˜¯å¦ä¸ºå½“å‰æ¿€æ´»ä¼šè¯ï¼Œå®æ—¶è¯»å–ï¼›ä¼šè¯å…³é—­æˆ–æ•°æ®ä¸å¯è¯»æ—¶ä¸º nil
+---@field ActiveSession fun(self: PlayerDataVal): boolean @è¯·æ±‚æ¿€æ´»æ‰€å±ä¼šè¯ï¼Œä½¿ç”¨å†’å·è°ƒç”¨ï¼›true è¡¨ç¤ºå…¥é˜Ÿï¼Œä¸‹æ¬¡å¸§è¾¹ç•Œå¤„ç†ï¼›ä¼šè¯å·²å…³é—­ã€æœªåˆå§‹åŒ–æˆ–å…¥é˜Ÿå¤±è´¥è¿”å› false
+---@field sessionId integer|nil @åªè¯»ï¼›æ‰€å±ä¼šè¯çš„ç¨³å®š IDï¼Œä¸çª—å£åŠåœºæ™¯å˜åŒ–äº‹ä»¶ä¸€è‡´ï¼›ä¼šè¯å…³é—­åä¸º nil
+---@field account string @è´¦å·ï¼ŒGBK å­—ç¬¦ä¸²ï¼›æœªè®¾ç½®ä¸ºç©ºä¸²
+---@field charSide integer @è§’è‰²æ§½ï¼š0 å·¦ä¾§ï¼Œ1 å³ä¾§
+---@field serverIndex integer @åŸæœåŠ¡å™¨ç´¢å¼•ï¼Œä» 0 èµ·ç®—ï¼›æœªé€‰æ‹©ä¸º -1
+---@field isLogin boolean @è§’è‰²å·²è¿›å…¥åœ°å›¾æˆ–æˆ˜æ–—ï¼Œä¸”æ”¶å‘å¯ç”¨ã€æœªæ ‡è®°æ–­çº¿ï¼›ç™»å½•å’Œé€‰è§’é˜¶æ®µä¸º false
+---@field sceneType integer @å½“å‰åœºæ™¯ç±»å‹åŸå€¼ï¼Œ9 åœ°å›¾ã€10 æˆ˜æ–—
+---@field sceneState integer @å½“å‰åœºæ™¯å­çŠ¶æ€åŸå€¼
+---@field mapX integer @åŠ¨æ€è§’è‰²åœ°å›¾ X
+---@field mapY integer @åŠ¨æ€è§’è‰²åœ°å›¾ Y
+---@field floor integer @åŠ¨æ€å½“å‰æ¥¼å±‚
+---@field mapId integer @åŠ¨æ€å½“å‰åœ°å›¾ ID
+---@field tribeType integer @ç§æ—ç±»å‹
+---@field lv integer @ç­‰çº§
+---@field rebirth integer @è½¬ç”Ÿæ¬¡æ•°
+---@field feverTime integer @æ‰“å¡æ—¶é—´
+---@field enableFever integer @æ˜¯å¦å¯ç”¨æ‰“å¡
+---@field hp integer @å½“å‰ HP
+---@field maxHp integer @æœ€å¤§ HP
+---@field fp integer @å½“å‰ FP
+---@field maxFp integer @æœ€å¤§ FP
+---@field exp integer @å½“å‰ç»éªŒ
+---@field nextExp integer @ä¸‹çº§ç»éªŒ
+---@field vit integer @ä½“åŠ›
+---@field str integer @åŠ›é‡
+---@field tough integer @å¼ºåº¦
+---@field quick integer @é€Ÿåº¦
+---@field magic integer @é­”æ³•
+---@field stamina integer @è€åŠ›
+---@field dex integer @çµå·§
+---@field intelligence integer @æ™ºåŠ›
+---@field atk integer @æ”»å‡»
+---@field def integer @é˜²å¾¡
+---@field agi integer @æ•æ·
+---@field magicPower integer @é­”æ”»
+---@field recovery integer @å›å¤
+---@field charm integer @é­…åŠ›
+---@field modAttack integer @ä¿®æ­£æ”»å‡»
+---@field modDefence integer @ä¿®æ­£é˜²å¾¡
+---@field fame integer @å£°æœ›
+---@field posion integer @ä¸­æ¯’
+---@field sleep integer @ç¡çœ 
+---@field stone integer @çŸ³åŒ–
+---@field drunk integer @é…’é†‰
+---@field confusion integer @æ··ä¹±
+---@field amnesia integer @é—å¿˜
+---@field critical integer @å¿…æ€
+---@field counter integer @åå‡»
+---@field hitrate integer @å‘½ä¸­
+---@field avoid integer @é—ªé¿
+---@field attrs integer[] @å±æ€§å€¼
+---@field injury integer @å—ä¼¤
+---@field penalty integer @æƒ©ç½š
+---@field gold integer @é‡‘å¸
+---@field title integer @ç§°å·
+---@field duelPoint integer @å†³æ–—ç‚¹
+---@field name string @è§’è‰²å
+---@field ownTitle string @æ‹¥æœ‰ç§°å·
+---@field customTitle string @è‡ªå®šä¹‰ç§°å·
+---@field familyTitle string @å®¶æ—ç§°å·
+---@field totalSkillSlot integer @æŠ€èƒ½æ ¼æ•°é‡
+---@field walkSpeed integer @è¡Œèµ°é€Ÿåº¦
+---@field rideStepCount integer @éª‘ä¹˜æ­¥æ•°
+---@field imageNo integer @å›¾å·
+---@field faceImage integer @å¤´åƒå›¾å·
+---@field ojbIndex integer @å¯¹è±¡ç´¢å¼•
+---@field dir integer @æ–¹å‘
+---@field mapActionFlag integer @åœ°å›¾åŠ¨ä½œæ ‡è®°
+---@field partyMode integer @é˜Ÿä¼æ¨¡å¼
+---@field charActionState integer @è§’è‰²åŠ¨ä½œçŠ¶æ€
+---@field actionEffectNo integer @åŠ¨ä½œæ•ˆæœç¼–å·
+---@field switchFlags integer @å¼€å…³æ ‡è®°
+---@field battlePosition integer @æˆ˜æ–—ä½ç½®
+---@field items LuaPlayerItem[] @ç‰©å“åˆ—è¡¨
+---@field Items LuaPlayerItem[] @items åˆ«å
+---@field itemList LuaPlayerItem[] @items åˆ«å
+---@field petList (LuaPlayerPet|nil)[] @å® ç‰©åˆ—è¡¨
+---@field skillList (LuaPlayerSkill|nil)[] @æŠ€èƒ½åˆ—è¡¨
+---@field familyTitle2 string @å®¶æ—ç§°å· 2
+---@field crystal integer @æ°´æ™¶
+---@field goldLimit integer @é‡‘å¸ä¸Šé™
+---@field poolGoldLimit integer @é“¶è¡Œé‡‘å¸ä¸Šé™
+---@field poolGoldLimit2 integer @é“¶è¡Œé‡‘å¸ä¸Šé™ 2
+---@field isInjury boolean @æ˜¯å¦å—ä¼¤
 
----¶à»á»°Íæ¼Ò²éÑ¯±í£»²»ÔÙÖ§³Ö Player.hp µÈÖ±½ÓÊôĞÔ»òĞ¡Ğ´±ğÃû¡£
+---å¤šä¼šè¯ç©å®¶æŸ¥è¯¢è¡¨ï¼›ä¸å†æ”¯æŒ Player.hp ç­‰ç›´æ¥å±æ€§æˆ–å°å†™åˆ«åã€‚
 ---@class PlayerModule
----@field SessionCount integer @ÊµÊ±»á»°×ÜÊı£¬º¬µÇÂ¼ÖĞºÍÎ´¹Ø±ÕµÄ¶ÏÏß»á»°
+---@field SessionCount integer @å®æ—¶ä¼šè¯æ€»æ•°ï¼Œå«ç™»å½•ä¸­å’Œæœªå…³é—­çš„æ–­çº¿ä¼šè¯
 
 ---@type PlayerModule
 Player = Player or {}
 
----°´ÕËºÅ¾«È·Æ¥Åä£»ÖØÃû·µ»ØËŞÖ÷Ë³ĞòÖĞµÚÒ»¸ö¿É¶ÁÈ¡»á»°¡£
----@param account string @GBK ÕËºÅ£»¿ÕÕËºÅ²»Æ¥Åä
----@return PlayerDataVal|nil player @²»´æÔÚ»òÊı¾İÎ´¾ÍĞ÷¡¢ÕıÔÚ¹Ø±ÕÊ±·µ»Ø nil
+---æŒ‰è´¦å·ç²¾ç¡®åŒ¹é…ï¼›é‡åè¿”å›å®¿ä¸»é¡ºåºä¸­ç¬¬ä¸€ä¸ªå¯è¯»å–ä¼šè¯ã€‚
+---@param account string @GBK è´¦å·ï¼›ç©ºè´¦å·ä¸åŒ¹é…
+---@return PlayerDataVal|nil player @ä¸å­˜åœ¨æˆ–æ•°æ®æœªå°±ç»ªã€æ­£åœ¨å…³é—­æ—¶è¿”å› nil
 function Player.GetByAccount(account) end
 
----°´ËŞÖ÷»á»°¼¯ºÏË³Ğò²éÑ¯£»ÒÆ³ı»á»°ºóºóĞøË÷ÒıÇ°ÒÆ£¬ÒÑÈ¡µÃ¶ÔÏóÈÔ°ó¶¨Ô­»á»°¡£
----@param index integer @´Ó 1 ÆğËã£¬·¶Î§Îª 1..Player.SessionCount
----@return PlayerDataVal|nil player @Ô½½ç¡¢·ÇÕûÊı»òÊı¾İÎ´¾ÍĞ÷¡¢ÕıÔÚ¹Ø±ÕÊ±·µ»Ø nil
+---æŒ‰å®¿ä¸»ä¼šè¯é›†åˆé¡ºåºæŸ¥è¯¢ï¼›ç§»é™¤ä¼šè¯ååç»­ç´¢å¼•å‰ç§»ï¼Œå·²å–å¾—å¯¹è±¡ä»ç»‘å®šåŸä¼šè¯ã€‚
+---@param index integer @ä» 1 èµ·ç®—ï¼ŒèŒƒå›´ä¸º 1..Player.SessionCount
+---@return PlayerDataVal|nil player @è¶Šç•Œã€éæ•´æ•°æˆ–æ•°æ®æœªå°±ç»ªã€æ­£åœ¨å…³é—­æ—¶è¿”å› nil
 function Player.GetByIndex(index) end
 
----°´ÎÈ¶¨»á»° ID ²éÑ¯£¬²»ÊÜÇ°Ì¨ÇĞ»»»òÆäËû»á»°¹Ø±ÕºóµÄÁĞ±íÇ°ÒÆÓ°Ïì¡£
----@param sessionId integer @À´×Ô window.sessionId »ò³¡¾°±ä»¯»Øµ÷µÚÈı²Î£»½ö±êÊ¶±¾´Î½ø³ÌÄÚµÄ»á»°£¬²»ÊÇÁĞ±íË÷Òı»òÓÀ¾Ã½ÇÉ«±àºÅ
----@return PlayerDataVal|nil player @Î´Æ¥Åä¡¢·ÇÕûÊı»òÊı¾İÎ´¾ÍĞ÷¡¢ÕıÔÚ¹Ø±ÕÊ±·µ»Ø nil
+---æŒ‰ç¨³å®šä¼šè¯ ID æŸ¥è¯¢ï¼Œä¸å—å‰å°åˆ‡æ¢æˆ–å…¶ä»–ä¼šè¯å…³é—­åçš„åˆ—è¡¨å‰ç§»å½±å“ã€‚
+---@param sessionId integer @æ¥è‡ª window.sessionId æˆ–åœºæ™¯å˜åŒ–å›è°ƒç¬¬ä¸‰å‚ï¼›ä»…æ ‡è¯†æœ¬æ¬¡è¿›ç¨‹å†…çš„ä¼šè¯ï¼Œä¸æ˜¯åˆ—è¡¨ç´¢å¼•æˆ–æ°¸ä¹…è§’è‰²ç¼–å·
+---@return PlayerDataVal|nil player @æœªåŒ¹é…ã€éæ•´æ•°æˆ–æ•°æ®æœªå°±ç»ªã€æ­£åœ¨å…³é—­æ—¶è¿”å› nil
 function Player.GetBySessionId(sessionId) end
 
 ---@class GraphicInfo
----@field seqNo integer @Í¼ĞÎÈ«¾ÖË÷Òı
----@field offset integer @Í¼ĞÎÊı¾İÎÄ¼şÆ«ÒÆ
----@field length integer @Í¼ĞÎÊı¾İ³¤¶È
----@field x integer @»æÖÆÆ«ÒÆ X
----@field y integer @»æÖÆÆ«ÒÆ Y
----@field w integer @Í¼ĞÎ¿í¶È
----@field h integer @Í¼ĞÎ¸ß¶È
----@field graphicFileIndex integer @Í¼ĞÎÎÄ¼şË÷Òı
----@field field16 integer @Î´Öª×Ö¶Î
----@field sx integer @Õ¼µØ X
----@field sy integer @Õ¼µØ Y
----@field blockFlag integer @×èµ²±ê¼Ç
----@field mapNo integer @µØÍ¼Í¼ºÅ
+---@field seqNo integer @å›¾å½¢å…¨å±€ç´¢å¼•
+---@field offset integer @å›¾å½¢æ•°æ®æ–‡ä»¶åç§»
+---@field length integer @å›¾å½¢æ•°æ®é•¿åº¦
+---@field x integer @ç»˜åˆ¶åç§» X
+---@field y integer @ç»˜åˆ¶åç§» Y
+---@field w integer @å›¾å½¢å®½åº¦
+---@field h integer @å›¾å½¢é«˜åº¦
+---@field graphicFileIndex integer @å›¾å½¢æ–‡ä»¶ç´¢å¼•
+---@field field16 integer @æœªçŸ¥å­—æ®µ
+---@field sx integer @å åœ° X
+---@field sy integer @å åœ° Y
+---@field blockFlag integer @é˜»æŒ¡æ ‡è®°
+---@field mapNo integer @åœ°å›¾å›¾å·
 
 ---@class GraphicModule
 Graphic = Graphic or {}
 
----@param mapNo integer @µØÍ¼Í¼ºÅ
----@return GraphicInfo|nil info @²é²»µ½Ê±·µ»Ø nil
+---@param mapNo integer @åœ°å›¾å›¾å·
+---@return GraphicInfo|nil info @æŸ¥ä¸åˆ°æ—¶è¿”å› nil
 function Graphic.GetGrahpicInfo(mapNo) end
 
 ---@alias LuaFileYamlValue nil|boolean|number|string|table
@@ -206,26 +208,26 @@ function Graphic.GetGrahpicInfo(mapNo) end
 ---@class FileModule
 File = File or {}
 
----¶ÁÈ¡ data/luaUI ÏÂµÄÎÄ¼ş¡£fileName ½öÔÊĞíÓ¢ÎÄ×ÖÄ¸¡¢Êı×Ö¡¢µã¡¢ÏÂ»®Ïß¡¢¼õºÅ¡£
+---è¯»å– data/luaUI ä¸‹çš„æ–‡ä»¶ã€‚fileName ä»…å…è®¸è‹±æ–‡å­—æ¯ã€æ•°å­—ã€ç‚¹ã€ä¸‹åˆ’çº¿ã€å‡å·ã€‚
 ---@param fileName string
 ---@return boolean success
 ---@return string|nil text
 function File.read(fileName) end
 
----¸²¸ÇĞ´Èë data/luaUI ÏÂµÄÎÄ¼ş£¬Ä¿Â¼²»´æÔÚÊ±×Ô¶¯´´½¨¡£
----@param fileName string @½öÔÊĞíÓ¢ÎÄ×ÖÄ¸¡¢Êı×Ö¡¢µã¡¢ÏÂ»®Ïß¡¢¼õºÅ
+---è¦†ç›–å†™å…¥ data/luaUI ä¸‹çš„æ–‡ä»¶ï¼Œç›®å½•ä¸å­˜åœ¨æ—¶è‡ªåŠ¨åˆ›å»ºã€‚
+---@param fileName string @ä»…å…è®¸è‹±æ–‡å­—æ¯ã€æ•°å­—ã€ç‚¹ã€ä¸‹åˆ’çº¿ã€å‡å·
 ---@param fileData string
 ---@return boolean success
 function File.write(fileName, fileData) end
 
----¶ÁÈ¡ data/luaUI ÏÂµÄ yml ÎÄ¼ş£¬¸ù½Úµã±ØĞëÊÇ map »ò sequence¡£
----@param fileName string @½öÔÊĞíÓ¢ÎÄ×ÖÄ¸¡¢Êı×Ö¡¢µã¡¢ÏÂ»®Ïß¡¢¼õºÅ
+---è¯»å– data/luaUI ä¸‹çš„ yml æ–‡ä»¶ï¼Œæ ¹èŠ‚ç‚¹å¿…é¡»æ˜¯ map æˆ– sequenceã€‚
+---@param fileName string @ä»…å…è®¸è‹±æ–‡å­—æ¯ã€æ•°å­—ã€ç‚¹ã€ä¸‹åˆ’çº¿ã€å‡å·
 ---@return boolean success
 ---@return table|nil data
 function File.readYml(fileName) end
 
----¸²¸ÇĞ´Èë data/luaUI ÏÂµÄ yml ÎÄ¼ş£¬Ö§³Ö string/number/bool/nil/table µİ¹é×ª»»¡£
----@param fileName string @½öÔÊĞíÓ¢ÎÄ×ÖÄ¸¡¢Êı×Ö¡¢µã¡¢ÏÂ»®Ïß¡¢¼õºÅ
+---è¦†ç›–å†™å…¥ data/luaUI ä¸‹çš„ yml æ–‡ä»¶ï¼Œæ”¯æŒ string/number/bool/nil/table é€’å½’è½¬æ¢ã€‚
+---@param fileName string @ä»…å…è®¸è‹±æ–‡å­—æ¯ã€æ•°å­—ã€ç‚¹ã€ä¸‹åˆ’çº¿ã€å‡å·
 ---@param data table
 ---@return boolean success
 function File.writeYml(fileName, data) end

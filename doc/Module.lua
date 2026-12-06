@@ -1,19 +1,19 @@
 ---@class ModuleLoadOption
----@field path string|nil @Ö¸¶¨Ä£¿éÎÄ¼şÂ·¾¶£»Ïà¶ÔÂ·¾¶Ä¬ÈÏ»ùÓÚ luaUI\\
----@field forceReload boolean|nil @ÊÇ·ñÇ¿ÖÆÖØÔØ
----@field globals table|nil @×¢ÈëÄ£¿é»·¾³µÄ¶îÍâÈ«¾Ö¶ÔÏó
+---@field path string|nil @æŒ‡å®šæ¨¡å—æ–‡ä»¶è·¯å¾„ï¼›ç›¸å¯¹è·¯å¾„é»˜è®¤åŸºäº luaUI\\
+---@field forceReload boolean|nil @æ˜¯å¦å¼ºåˆ¶é‡è½½
+---@field globals table|nil @æ³¨å…¥æ¨¡å—ç¯å¢ƒçš„é¢å¤–å…¨å±€å¯¹è±¡
 
 ---@class ModuleSpec
----@field name string|nil @Ä£¿éÃû
----@field path string|nil @Ä£¿éÎÄ¼şÂ·¾¶
----@field env table|nil @Ä£¿éÔËĞĞ»·¾³
----@field id string|nil @Ä£¿éÊµÀı ID
----@field opt ModuleLoadOption|nil @¼ÓÔØ²ÎÊı
+---@field name string|nil @æ¨¡å—å
+---@field path string|nil @æ¨¡å—æ–‡ä»¶è·¯å¾„
+---@field env table|nil @æ¨¡å—è¿è¡Œç¯å¢ƒ
+---@field id string|nil @æ¨¡å—å®ä¾‹ ID
+---@field opt ModuleLoadOption|nil @åŠ è½½å‚æ•°
 
 ---@class ModuleInfo
----@field name string @Ä£¿éÃû
----@field id string @Ä£¿éÊµÀı ID
----@field loaded boolean @ÊÇ·ñÒÑ¼ÓÔØ
+---@field name string @æ¨¡å—å
+---@field id string @æ¨¡å—å®ä¾‹ ID
+---@field loaded boolean @æ˜¯å¦å·²åŠ è½½
 
 ---@class ModuleCleanupItem
 ---@field name string
@@ -35,7 +35,7 @@
 
 ---@alias ModuleCleanupCallback fun(module: ModuleBase)
 ---@alias ModuleDisposer fun(resource: any, module: ModuleBase)
----@alias ModuleSceneStateChangedCallback fun(sceneType: integer, sceneState: integer, sessionId: integer) @½öËùÊô»á»°µÄÊÂ¼ş£»sessionId ¿É´«¸ø Player.GetBySessionId
+---@alias ModuleSceneStateChangedCallback fun(sceneType: integer, sceneState: integer, sessionId: integer) @ä»…æ‰€å±ä¼šè¯çš„äº‹ä»¶ï¼›sessionId å¯ä¼ ç»™ Player.GetBySessionId
 ---@alias ModuleWindowFocusChangedCallback fun(focusWinId: integer, blurWinId: integer)
 ---@alias ModuleWindowOpenCallback fun(winId: integer)
 ---@alias ModuleWindowCloseCallback fun(winId: integer)
@@ -43,10 +43,10 @@
 ---@alias ModulePacketSendCallback fun(packetHeader: string, data: string, len: integer)
 ---@alias ModuleChatMessageCallback fun(text: string): integer|nil
 ---@alias ModuleKeyPressCallback fun()
----@alias ModuleMouseWheelCallback fun(x: integer, y: integer, delta: integer): boolean|nil @x/y ÎªÏûÏ¢·¢ÉúÊ±µÄÓÎÏ·×ø±ê£»delta ÕıÉÏ¸ºÏÂ£¬³£¼ûÒ»¸ñ 120£»½ö true À¹½Ø
+---@alias ModuleMouseWheelCallback fun(x: integer, y: integer, delta: integer): boolean|nil @x/y ä¸ºæ¶ˆæ¯å‘ç”Ÿæ—¶çš„æ¸¸æˆåæ ‡ï¼›delta æ­£ä¸Šè´Ÿä¸‹ï¼Œå¸¸è§ä¸€æ ¼ 120ï¼›ä»… true æ‹¦æˆª
 
 ---@class GlobalEvent
----@field STOP table @ÊÂ¼şÍ£Ö¹±ê¼Ç
+---@field STOP table @äº‹ä»¶åœæ­¢æ ‡è®°
 ---@field name string
 ---@field handlers GlobalEventHandle[]
 ---@field handler_by_id table<integer, GlobalEventHandle>
@@ -60,7 +60,7 @@ function GlobalEvent.new(name) end
 
 ---@param owner any
 ---@param fn function
----@param opt table|nil @¿ÉÑ¡×Ö¶Î priority¡¢tag
+---@param opt table|nil @å¯é€‰å­—æ®µ priorityã€tag
 ---@return GlobalEventHandle|nil handle
 ---@return string|nil err
 function GlobalEvent:add(owner, fn, opt) end
@@ -80,11 +80,11 @@ function GlobalEvent:dispatch(...) end
 ---@field modules table<string, ModuleBase>
 ---@field sequence integer
 ---@field opt table
----@field basePath string @Lua »ù´¡Ä¿Â¼£¬Ä¬ÈÏ luaUI\\
+---@field basePath string @Lua åŸºç¡€ç›®å½•ï¼Œé»˜è®¤ luaUI\\
 ---@field events table
 ModuleSystem = ModuleSystem or {}
 
----@param opt table|nil @¿ÉÑ¡×Ö¶Î basePath£¬Ä¬ÈÏ luaUI\\
+---@param opt table|nil @å¯é€‰å­—æ®µ basePathï¼Œé»˜è®¤ luaUI\\
 ---@return ModuleSystemModule self
 function ModuleSystem:init(opt) end
 
@@ -157,7 +157,7 @@ function ModuleBase:defer(fn, name) end
 ---@return string|nil err
 function ModuleBase:own(resource, disposer, name) end
 
----½Ó¹Ü´ø Unregister ·½·¨µÄ¶©ÔÄ£»Ä£¿éĞ¶ÔØÊ±×Ô¶¯×¢Ïú¡£GlobalEventHandle Ê¹ÓÃ defer µ÷ÓÃ¶ÔÓ¦ÊÂ¼şµÄ remove¡£
+---æ¥ç®¡å¸¦ Unregister æ–¹æ³•çš„è®¢é˜…ï¼›æ¨¡å—å¸è½½æ—¶è‡ªåŠ¨æ³¨é”€ã€‚GlobalEventHandle ä½¿ç”¨ defer è°ƒç”¨å¯¹åº”äº‹ä»¶çš„ removeã€‚
 ---@param handle LuaEventHandle|nil
 ---@return LuaEventHandle|nil handle
 function ModuleBase:ownEvent(handle) end
@@ -166,7 +166,7 @@ function ModuleBase:ownEvent(handle) end
 ---@return boolean success
 function ModuleBase:unregisterHandle(handle) end
 
----ÏÔÊ½½Ó¹Ü´°¿Ú£»Ğ¶ÔØÊ±¹Ø±Õ¸Ã ID µ±Ç°¶ÔÓ¦µÄ´°¿Ú£¬Í¬ ID ÖØ¿ªÈÔ»áÃüÖĞ¡£
+---æ˜¾å¼æ¥ç®¡çª—å£ï¼›å¸è½½æ—¶å…³é—­è¯¥ ID å½“å‰å¯¹åº”çš„çª—å£ï¼ŒåŒ ID é‡å¼€ä»ä¼šå‘½ä¸­ã€‚
 ---@param window LuaWindow|nil
 ---@return LuaWindow|nil window
 function ModuleBase:ownWindow(window) end
@@ -199,7 +199,7 @@ function ModuleBase:unloadModule(name) end
 function ModuleBase:listModules() end
 
 ---@param param LuaWindowParam
----@return integer status @0 ĞÂ½¨£¬1 ¸´ÓÃÒÑÓĞÀ©Õ¹´°¿Ú²¢¸üĞÂËù´«ÊôĞÔ£»Á½Õß¾ùÓÉÄ£¿é½Ó¹Ü
+---@return integer status @0 æ–°å»ºï¼Œ1 å¤ç”¨å·²æœ‰æ‰©å±•çª—å£å¹¶æ›´æ–°æ‰€ä¼ å±æ€§ï¼›ä¸¤è€…å‡ç”±æ¨¡å—æ¥ç®¡
 ---@return LuaWindow window
 function ModuleBase:newWindow(param) end
 
@@ -209,15 +209,15 @@ function ModuleBase:newWindow(param) end
 function ModuleBase:NewWindow(param) end
 
 ---@param id integer
----@return LuaWindow|nil window @Ô­Éú¡¢Lua¼°ÎŞ°ó¶¨À©Õ¹´°¿ÚÍ³Ò»ÒıÓÃ£»²éÑ¯²»½Ó¹Ü´°¿Ú
+---@return LuaWindow|nil window @åŸç”Ÿã€LuaåŠæ— ç»‘å®šæ‰©å±•çª—å£ç»Ÿä¸€å¼•ç”¨ï¼›æŸ¥è¯¢ä¸æ¥ç®¡çª—å£
 function ModuleBase:findWindow(id) end
 
 ---@param id integer
----@return LuaWindow|nil window @Í¬ findWindow
+---@return LuaWindow|nil window @åŒ findWindow
 function ModuleBase:FindWindow(id) end
 
 ---@param id integer
----@return integer success @1 ³É¹¦£¬0 Ê§°Ü
+---@return integer success @1 æˆåŠŸï¼Œ0 å¤±è´¥
 function ModuleBase:focus(id) end
 
 ---@param id integer
@@ -230,36 +230,36 @@ function ModuleBase:closeWindow(id) end
 ---@param id integer
 function ModuleBase:Close(id) end
 
----¿ªÊ¼×Ô¶¯µ¼º½µ½µØÍ¼×ø±ê£»»á³ÖĞø·Ö¶ÎÒÆ¶¯Ö±µ½µ½´ï»òµ÷ÓÃ StopCopilot
----@param x integer @Ä¿±êµØÍ¼ X
----@param y integer @Ä¿±êµØÍ¼ Y
+---å¼€å§‹è‡ªåŠ¨å¯¼èˆªåˆ°åœ°å›¾åæ ‡ï¼›ä¼šæŒç»­åˆ†æ®µç§»åŠ¨ç›´åˆ°åˆ°è¾¾æˆ–è°ƒç”¨ StopCopilot
+---@param x integer @ç›®æ ‡åœ°å›¾ X
+---@param y integer @ç›®æ ‡åœ°å›¾ Y
 function ModuleBase:autoCopilot(x, y) end
 
----¿ªÊ¼×Ô¶¯µ¼º½µ½µØÍ¼×ø±ê£»»á³ÖĞø·Ö¶ÎÒÆ¶¯Ö±µ½µ½´ï»òµ÷ÓÃ StopCopilot
----@param x integer @Ä¿±êµØÍ¼ X
----@param y integer @Ä¿±êµØÍ¼ Y
+---å¼€å§‹è‡ªåŠ¨å¯¼èˆªåˆ°åœ°å›¾åæ ‡ï¼›ä¼šæŒç»­åˆ†æ®µç§»åŠ¨ç›´åˆ°åˆ°è¾¾æˆ–è°ƒç”¨ StopCopilot
+---@param x integer @ç›®æ ‡åœ°å›¾ X
+---@param y integer @ç›®æ ‡åœ°å›¾ Y
 function ModuleBase:AutoCopilot(x, y) end
 
----Í£Ö¹µ±Ç°×Ô¶¯µ¼º½
+---åœæ­¢å½“å‰è‡ªåŠ¨å¯¼èˆª
 function ModuleBase:stopCopilot() end
 
----Í£Ö¹µ±Ç°×Ô¶¯µ¼º½
+---åœæ­¢å½“å‰è‡ªåŠ¨å¯¼èˆª
 function ModuleBase:StopCopilot() end
 
----»ñÈ¡µ±Ç°×Ô¶¯µ¼º½×´Ì¬
----@return integer state @1 µ¼º½ÖĞ£¬0 Î´µ¼º½
+---è·å–å½“å‰è‡ªåŠ¨å¯¼èˆªçŠ¶æ€
+---@return integer state @1 å¯¼èˆªä¸­ï¼Œ0 æœªå¯¼èˆª
 function ModuleBase:getAutoCopliotState() end
 
----»ñÈ¡µ±Ç°×Ô¶¯µ¼º½×´Ì¬
----@return integer state @1 µ¼º½ÖĞ£¬0 Î´µ¼º½
+---è·å–å½“å‰è‡ªåŠ¨å¯¼èˆªçŠ¶æ€
+---@return integer state @1 å¯¼èˆªä¸­ï¼Œ0 æœªå¯¼èˆª
 function ModuleBase:GetAutoCopliotState() end
 
----»ñÈ¡×î½üÒ»´Î×Ô¶¯µ¼º½¼ÆËã³öµÄÂ·Ïß
----@return LuaAutoCopliotRoutePoint[] route @Î´µ¼º½¡¢Ä¿±êÔ½½ç»òÎŞ·¨¼ÆËãÂ·ÏßÊ±·µ»Ø¿Õ±í
+---è·å–æœ€è¿‘ä¸€æ¬¡è‡ªåŠ¨å¯¼èˆªè®¡ç®—å‡ºçš„è·¯çº¿
+---@return LuaAutoCopliotRoutePoint[] route @æœªå¯¼èˆªã€ç›®æ ‡è¶Šç•Œæˆ–æ— æ³•è®¡ç®—è·¯çº¿æ—¶è¿”å›ç©ºè¡¨
 function ModuleBase:getAutoCopliotRoute() end
 
----»ñÈ¡×î½üÒ»´Î×Ô¶¯µ¼º½¼ÆËã³öµÄÂ·Ïß
----@return LuaAutoCopliotRoutePoint[] route @Î´µ¼º½¡¢Ä¿±êÔ½½ç»òÎŞ·¨¼ÆËãÂ·ÏßÊ±·µ»Ø¿Õ±í
+---è·å–æœ€è¿‘ä¸€æ¬¡è‡ªåŠ¨å¯¼èˆªè®¡ç®—å‡ºçš„è·¯çº¿
+---@return LuaAutoCopliotRoutePoint[] route @æœªå¯¼èˆªã€ç›®æ ‡è¶Šç•Œæˆ–æ— æ³•è®¡ç®—è·¯çº¿æ—¶è¿”å›ç©ºè¡¨
 function ModuleBase:GetAutoCopliotRoute() end
 
 ---@param callback ModuleSceneStateChangedCallback
@@ -270,37 +270,46 @@ function ModuleBase:onSceneStateChanged(callback) end
 ---@return LuaEventHandle handle
 function ModuleBase:OnSceneStateChanged(callback) end
 
----@param callback ModuleWindowFocusChangedCallback @-1 ±íÊ¾ÎŞ½¹µã´°¿Ú
----@return LuaEventHandle handle @µ÷ÓÃ handle:Unregister() ·´×¢²á
+---ä»£ç† WinMgr.OnSessionActiveStateChangeï¼›æ¨¡å—å¸è½½æ—¶è‡ªåŠ¨æ³¨é”€ã€‚
+---@param callback fun(isActive: boolean)
+---@return LuaEventHandle
+function ModuleBase:onSessionActiveStateChange(callback) end
+
+---@param callback fun(isActive: boolean)
+---@return LuaEventHandle
+function ModuleBase:OnSessionActiveStateChange(callback) end
+
+---@param callback ModuleWindowFocusChangedCallback @-1 è¡¨ç¤ºæ— ç„¦ç‚¹çª—å£
+---@return LuaEventHandle handle @è°ƒç”¨ handle:Unregister() åæ³¨å†Œ
 function ModuleBase:onWindowFocusChanged(callback) end
 
----@param callback ModuleWindowFocusChangedCallback @-1 ±íÊ¾ÎŞ½¹µã´°¿Ú
----@return LuaEventHandle handle @µ÷ÓÃ handle:Unregister() ·´×¢²á
+---@param callback ModuleWindowFocusChangedCallback @-1 è¡¨ç¤ºæ— ç„¦ç‚¹çª—å£
+---@return LuaEventHandle handle @è°ƒç”¨ handle:Unregister() åæ³¨å†Œ
 function ModuleBase:OnWindowFocusChanged(callback) end
 
----¶©ÔÄÔ­Éú¼°À©Õ¹´°¿ÚµÄ´´½¨ÊÂ¼ş£¬ÏÂÒ»´Î UI ¸üĞÂÅÉ·¢£»¸´ÓÃ¡¢ÖÃÇ°»òÖØĞÂÏÔÊ¾²»´¥·¢¡£
----@param callback ModuleWindowOpenCallback @²ÎÊı½öÎª´°¿Ú ID£¬Ê¹ÓÃ self:findWindow(winId) È¡µÃÍ³Ò»´°¿ÚÒıÓÃ
----@return LuaEventHandle handle @Ä£¿éĞ¶ÔØ×Ô¶¯×¢Ïú£»Ò²¿É self:unregisterHandle(handle)
+---è®¢é˜…åŸç”ŸåŠæ‰©å±•çª—å£çš„åˆ›å»ºäº‹ä»¶ï¼Œä¸‹ä¸€æ¬¡ UI æ›´æ–°æ´¾å‘ï¼›å¤ç”¨ã€ç½®å‰æˆ–é‡æ–°æ˜¾ç¤ºä¸è§¦å‘ã€‚
+---@param callback ModuleWindowOpenCallback @å‚æ•°ä»…ä¸ºçª—å£ IDï¼Œä½¿ç”¨ self:findWindow(winId) å–å¾—ç»Ÿä¸€çª—å£å¼•ç”¨
+---@return LuaEventHandle handle @æ¨¡å—å¸è½½è‡ªåŠ¨æ³¨é”€ï¼›ä¹Ÿå¯ self:unregisterHandle(handle)
 function ModuleBase:onWindowOpen(callback) end
 
 ---@param callback ModuleWindowOpenCallback
----@return LuaEventHandle handle @Í¬ onWindowOpen
+---@return LuaEventHandle handle @åŒ onWindowOpen
 function ModuleBase:OnWindowOpen(callback) end
 
 ---@param callback ModuleWindowCloseCallback
----@return LuaEventHandle handle @µ÷ÓÃ handle:Unregister() ·´×¢²á
+---@return LuaEventHandle handle @è°ƒç”¨ handle:Unregister() åæ³¨å†Œ
 function ModuleBase:onWindowClose(callback) end
 
 ---@param callback ModuleWindowCloseCallback
----@return LuaEventHandle handle @µ÷ÓÃ handle:Unregister() ·´×¢²á
+---@return LuaEventHandle handle @è°ƒç”¨ handle:Unregister() åæ³¨å†Œ
 function ModuleBase:OnWindowClose(callback) end
 
 ---@param callback ModuleChatMessageCallback
----@return LuaEventHandle handle @callback ·µ»Ø 1 Ê±À¹½Ø·¢ËÍÊÂ¼ş
+---@return LuaEventHandle handle @callback è¿”å› 1 æ—¶æ‹¦æˆªå‘é€äº‹ä»¶
 function ModuleBase:onChatMessage(callback) end
 
 ---@param callback ModuleChatMessageCallback
----@return LuaEventHandle handle @callback ·µ»Ø 1 Ê±À¹½Ø·¢ËÍÊÂ¼ş
+---@return LuaEventHandle handle @callback è¿”å› 1 æ—¶æ‹¦æˆªå‘é€äº‹ä»¶
 function ModuleBase:OnChatMessage(callback) end
 
 ---@param header string
@@ -324,14 +333,14 @@ function ModuleBase:onPacketSend(header, callback) end
 function ModuleBase:OnPacketSend(header, callback) end
 
 ---@param vkMain integer @0..255
----@param stateMask integer @1..255£¬¼û CONST.KeyStateFlag
+---@param stateMask integer @1..255ï¼Œè§ CONST.KeyStateFlag
 ---@param callback ModuleKeyPressCallback
 ---@return LuaEventHandle handle
 function ModuleBase:onKeyPress(vkMain, stateMask, callback) end
 
 ---@param vkMain integer @0..255
----@param vkList LuaVkList @¸½¼Ó°´×¡¼ü£»¿ÉÎªµ¥¸ö VK »òÊı×é
----@param stateMask integer @1..255£¬¼û CONST.KeyStateFlag
+---@param vkList LuaVkList @é™„åŠ æŒ‰ä½é”®ï¼›å¯ä¸ºå•ä¸ª VK æˆ–æ•°ç»„
+---@param stateMask integer @1..255ï¼Œè§ CONST.KeyStateFlag
 ---@param callback ModuleKeyPressCallback
 ---@return LuaEventHandle handle
 function ModuleBase:onKeyPress(vkMain, vkList, stateMask, callback) end
@@ -349,27 +358,27 @@ function ModuleBase:OnKeyPress(vkMain, stateMask, callback) end
 ---@return LuaEventHandle handle
 function ModuleBase:OnKeyPress(vkMain, vkList, stateMask, callback) end
 
----´úÀí WinMgr.OnMouseWheel£»»Øµ÷·µ»Ø true À¹½ØÄ¬ÈÏ¹ö¶¯£¬Ä£¿éĞ¶ÔØÊ±×Ô¶¯×¢Ïú¡£
+---ä»£ç† WinMgr.OnMouseWheelï¼›å›è°ƒè¿”å› true æ‹¦æˆªé»˜è®¤æ»šåŠ¨ï¼Œæ¨¡å—å¸è½½æ—¶è‡ªåŠ¨æ³¨é”€ã€‚
 ---@param callback ModuleMouseWheelCallback
 ---@return LuaEventHandle handle
 function ModuleBase:onMouseWheel(callback) end
 
----onMouseWheel µÄ´óĞ´±ğÃû£¬ÑØÓÃÏàÍ¬µÄÊÂ¼şÍĞ¹Ü¡£
+---onMouseWheel çš„å¤§å†™åˆ«åï¼Œæ²¿ç”¨ç›¸åŒçš„äº‹ä»¶æ‰˜ç®¡ã€‚
 ---@param callback ModuleMouseWheelCallback
 ---@return LuaEventHandle handle
 function ModuleBase:OnMouseWheel(callback) end
 
----×¢²á±¾»á»°µÄ×Ô¶¯Õ½¶·´¦ÀíÆ÷£¬ĞÂ×¢²áÌæ»»¾É×¢²á£»Ğ¶ÔØ×¢Ïú×Ô¼ºµÄ¾ä±ú£¬²»»Ö¸´¾É´¦ÀíÆ÷¡£
+---æ³¨å†Œæœ¬ä¼šè¯çš„è‡ªåŠ¨æˆ˜æ–—å¤„ç†å™¨ï¼Œæ–°æ³¨å†Œæ›¿æ¢æ—§æ³¨å†Œï¼›å¸è½½æ³¨é”€è‡ªå·±çš„å¥æŸ„ï¼Œä¸æ¢å¤æ—§å¤„ç†å™¨ã€‚
 ---@param callback LuaAutoBattleCallback
 ---@return LuaEventHandle handle
 function ModuleBase:onAutoBattleEvent(callback) end
 
----onAutoBattleEvent µÄ´óĞ´±ğÃû¡£
+---onAutoBattleEvent çš„å¤§å†™åˆ«åã€‚
 ---@param callback LuaAutoBattleCallback
 ---@return LuaEventHandle handle
 function ModuleBase:OnAutoBattleEvent(callback) end
 
----¶©ÔÄ±¾»á»°ÊÕµ½µÄ¿ç»á»°ÏûÏ¢£¬ÔÊĞí¶à¸ö¶©ÔÄ£»Ä£¿éĞ¶ÔØ×Ô¶¯×¢Ïú¡£
+---è®¢é˜…æœ¬ä¼šè¯æ”¶åˆ°çš„è·¨ä¼šè¯æ¶ˆæ¯ï¼Œå…è®¸å¤šä¸ªè®¢é˜…ï¼›æ¨¡å—å¸è½½è‡ªåŠ¨æ³¨é”€ã€‚
 ---@param callback LuaSessionRecvCallback
 ---@return LuaEventHandle handle
 function ModuleBase:sessionOnRecv(callback) end
@@ -378,7 +387,7 @@ function ModuleBase:sessionOnRecv(callback) end
 ---@return LuaEventHandle handle
 function ModuleBase:SessionOnRecv(callback) end
 
----·¢ËÍ¸øÆäËû»á»°£»·µ»ØÊÇ·ñÈë¶Ó£¬²»µÈ´ı½ÓÊÕ·½´¦Àí¡£
+---å‘é€ç»™å…¶ä»–ä¼šè¯ï¼›è¿”å›æ˜¯å¦å…¥é˜Ÿï¼Œä¸ç­‰å¾…æ¥æ”¶æ–¹å¤„ç†ã€‚
 ---@param sessionId integer
 ---@param data LuaSessionMessageData
 ---@return boolean queued
@@ -391,61 +400,61 @@ function ModuleBase:sessionSend(sessionId, data) end
 ---@return string|nil error
 function ModuleBase:SessionSend(sessionId, data) end
 
----@param fullPacket string @ÍêÕû·â°ü£»Î´ÒÔ \n ½áÎ²Ê±×Ô¶¯²¹Æë
+---@param fullPacket string @å®Œæ•´å°åŒ…ï¼›æœªä»¥ \n ç»“å°¾æ—¶è‡ªåŠ¨è¡¥é½
 ---@return integer result
 function ModuleBase:sendPacket(fullPacket) end
 
----@param head string @Ğ­ÒéÍ·
----@param ... LuaPacketData @°´¿Õ¸ñÆ´½Ó£»integer Ê¹ÓÃ 62 ½øÖÆ±àÂë£¬string Ê¹ÓÃ nrproto ×Ö·û´®×ªÒå£»Ä©Î²×Ô¶¯²¹ \n
+---@param head string @åè®®å¤´
+---@param ... LuaPacketData @æŒ‰ç©ºæ ¼æ‹¼æ¥ï¼›integer ä½¿ç”¨ 62 è¿›åˆ¶ç¼–ç ï¼Œstring ä½¿ç”¨ nrproto å­—ç¬¦ä¸²è½¬ä¹‰ï¼›æœ«å°¾è‡ªåŠ¨è¡¥ \n
 ---@return integer result
 function ModuleBase:sendPacket(head, ...) end
 
----@param fullPacket string @ÍêÕû·â°ü£»Î´ÒÔ \n ½áÎ²Ê±×Ô¶¯²¹Æë
+---@param fullPacket string @å®Œæ•´å°åŒ…ï¼›æœªä»¥ \n ç»“å°¾æ—¶è‡ªåŠ¨è¡¥é½
 ---@return integer result
 function ModuleBase:SendPacket(fullPacket) end
 
----@param head string @Ğ­ÒéÍ·
----@param ... LuaPacketData @°´¿Õ¸ñÆ´½Ó£»integer Ê¹ÓÃ 62 ½øÖÆ±àÂë£¬string Ê¹ÓÃ nrproto ×Ö·û´®×ªÒå£»Ä©Î²×Ô¶¯²¹ \n
+---@param head string @åè®®å¤´
+---@param ... LuaPacketData @æŒ‰ç©ºæ ¼æ‹¼æ¥ï¼›integer ä½¿ç”¨ 62 è¿›åˆ¶ç¼–ç ï¼Œstring ä½¿ç”¨ nrproto å­—ç¬¦ä¸²è½¬ä¹‰ï¼›æœ«å°¾è‡ªåŠ¨è¡¥ \n
 ---@return integer result
 function ModuleBase:SendPacket(head, ...) end
 
 ---@param seNo integer @0..500
----@param panX integer @Ä¬ÈÏ 320
----@return integer result @0 ³É¹¦£¬-1 Ê§°Ü
+---@param panX integer @é»˜è®¤ 320
+---@return integer result @0 æˆåŠŸï¼Œ-1 å¤±è´¥
 function ModuleBase:playSe(seNo, panX) end
 
 ---@param seNo integer @0..500
----@param panX integer @Ä¬ÈÏ 320
----@return integer result @0 ³É¹¦£¬-1 Ê§°Ü
+---@param panX integer @é»˜è®¤ 320
+---@return integer result @0 æˆåŠŸï¼Œ-1 å¤±è´¥
 function ModuleBase:PlaySe(seNo, panX) end
 
----@param bgmNo integer @bin\bgm\bgm.cf µÚ¶şÁĞ BGM ºÅ
----@return integer result @1 ³É¹¦£¬·Ç 1 Ê§°Ü
+---@param bgmNo integer @bin\bgm\bgm.cf ç¬¬äºŒåˆ— BGM å·
+---@return integer result @1 æˆåŠŸï¼Œé 1 å¤±è´¥
 function ModuleBase:loadAndPlayBGM(bgmNo) end
 
----@param bgmNo integer @bin\bgm\bgm.cf µÚ¶şÁĞ BGM ºÅ
----@return integer result @1 ³É¹¦£¬·Ç 1 Ê§°Ü
+---@param bgmNo integer @bin\bgm\bgm.cf ç¬¬äºŒåˆ— BGM å·
+---@return integer result @1 æˆåŠŸï¼Œé 1 å¤±è´¥
 function ModuleBase:LoadAndPlayBGM(bgmNo) end
 
----@param type integer @¹Ì¶¨ BGM ÀàĞÍ£º0 »ò 1
----@param repeats integer @ÖØ¸´´ÎÊı£¬´«¸øÔ­¿Í»§¶Ë
----@return integer result @1 ³É¹¦£¬·Ç 1 Ê§°Ü
+---@param type integer @å›ºå®š BGM ç±»å‹ï¼š0 æˆ– 1
+---@param repeats integer @é‡å¤æ¬¡æ•°ï¼Œä¼ ç»™åŸå®¢æˆ·ç«¯
+---@return integer result @1 æˆåŠŸï¼Œé 1 å¤±è´¥
 function ModuleBase:playFixedBGM(type, repeats) end
 
----@param type integer @¹Ì¶¨ BGM ÀàĞÍ£º0 »ò 1
----@param repeats integer @ÖØ¸´´ÎÊı£¬´«¸øÔ­¿Í»§¶Ë
----@return integer result @1 ³É¹¦£¬·Ç 1 Ê§°Ü
+---@param type integer @å›ºå®š BGM ç±»å‹ï¼š0 æˆ– 1
+---@param repeats integer @é‡å¤æ¬¡æ•°ï¼Œä¼ ç»™åŸå®¢æˆ·ç«¯
+---@return integer result @1 æˆåŠŸï¼Œé 1 å¤±è´¥
 function ModuleBase:PlayFixedBGM(type, repeats) end
 
----²¥·ÅÎÄ¼şÒôÀÖ²¢³ÖÓĞ¾ä±ú£¬Ä£¿éĞ¶ÔØÊ±×Ô¶¯ Stop£»Ê§°Ü²»µÇ¼Ç×ÊÔ´¡£
----@param path string @luaUI/audio ÄÚµÄ GBK Ïà¶ÔÂ·¾¶
----@param options LuaBGMFileOptions @mode¡¢loop ¾ù±ØÌî£»²ÎÊı´íÎóÅ×³ö Lua ´íÎó
----@return LuaBGMHandle|nil handle @³É¹¦·µ»Ø¾ä±ú£»×ÊÔ´»òÉè±¸Ê§°Ü·µ»Ø nil
----@return string|nil err @Ê§°ÜËµÃ÷£»³É¹¦Îª nil
+---æ’­æ”¾æ–‡ä»¶éŸ³ä¹å¹¶æŒæœ‰å¥æŸ„ï¼Œæ¨¡å—å¸è½½æ—¶è‡ªåŠ¨ Stopï¼›å¤±è´¥ä¸ç™»è®°èµ„æºã€‚
+---@param path string @luaUI/audio å†…çš„ GBK ç›¸å¯¹è·¯å¾„
+---@param options LuaBGMFileOptions @modeã€loop å‡å¿…å¡«ï¼›å‚æ•°é”™è¯¯æŠ›å‡º Lua é”™è¯¯
+---@return LuaBGMHandle|nil handle @æˆåŠŸè¿”å›å¥æŸ„ï¼›èµ„æºæˆ–è®¾å¤‡å¤±è´¥è¿”å› nil
+---@return string|nil err @å¤±è´¥è¯´æ˜ï¼›æˆåŠŸä¸º nil
 function ModuleBase:playBGMFile(path, options) end
 
----playBGMFile µÄÍ¬Ãû½Ó¿Ú±ğÃû£¬Í¬ÑùÓÉÄ£¿é¹ÜÀí¾ä±úÉúÃüÖÜÆÚ¡£
----@param path string @luaUI/audio ÄÚµÄ GBK Ïà¶ÔÂ·¾¶
+---playBGMFile çš„åŒåæ¥å£åˆ«åï¼ŒåŒæ ·ç”±æ¨¡å—ç®¡ç†å¥æŸ„ç”Ÿå‘½å‘¨æœŸã€‚
+---@param path string @luaUI/audio å†…çš„ GBK ç›¸å¯¹è·¯å¾„
 ---@param options LuaBGMFileOptions
 ---@return LuaBGMHandle|nil handle
 ---@return string|nil err
@@ -455,17 +464,17 @@ function ModuleBase:PlayBGMFile(path, options) end
 function ModuleBase:cliSendMsg(msg) end
 
 ---@param msg string
----@param color integer @Ä¬ÈÏ 0
+---@param color integer @é»˜è®¤ 0
 function ModuleBase:cliSendMsg(msg, color) end
 
 ---@param msg string
----@param color integer @Ä¬ÈÏ 0
----@param font integer @Ä¬ÈÏ 0
+---@param color integer @é»˜è®¤ 0
+---@param font integer @é»˜è®¤ 0
 function ModuleBase:cliSendMsg(msg, color, font) end
 
 ---@param msg string
----@param color integer @Ä¬ÈÏ 0
----@param font integer @Ä¬ÈÏ 0
+---@param color integer @é»˜è®¤ 0
+---@param font integer @é»˜è®¤ 0
 ---@param sender string|nil
 function ModuleBase:cliSendMsg(msg, color, font, sender) end
 
@@ -473,17 +482,17 @@ function ModuleBase:cliSendMsg(msg, color, font, sender) end
 function ModuleBase:CliSendMsg(msg) end
 
 ---@param msg string
----@param color integer @Ä¬ÈÏ 0
+---@param color integer @é»˜è®¤ 0
 function ModuleBase:CliSendMsg(msg, color) end
 
 ---@param msg string
----@param color integer @Ä¬ÈÏ 0
----@param font integer @Ä¬ÈÏ 0
+---@param color integer @é»˜è®¤ 0
+---@param font integer @é»˜è®¤ 0
 function ModuleBase:CliSendMsg(msg, color, font) end
 
 ---@param msg string
----@param color integer @Ä¬ÈÏ 0
----@param font integer @Ä¬ÈÏ 0
+---@param color integer @é»˜è®¤ 0
+---@param font integer @é»˜è®¤ 0
 ---@param sender string|nil
 function ModuleBase:CliSendMsg(msg, color, font, sender) end
 

@@ -511,6 +511,12 @@ function WinMgr.GetAutoCopliotRoute() end
 ---@return LuaEventHandle handle @调用 handle:Unregister() 反注册
 function WinMgr.OnSceneStateChanged(callback) end
 
+---所属会话激活时回调 true，切出时回调 false；注册时不补发，重复激活或切换失败不触发。
+---支持多个订阅，返回值忽略；使用 handle:Unregister() 注销。
+---@param callback fun(isActive: boolean)
+---@return LuaEventHandle
+function WinMgr.OnSessionActiveStateChange(callback) end
+
 ---注册本会话唯一自动战斗处理器；新注册替换旧注册，不恢复被替换的处理器。
 ---回调参数为 battleInfo、playerData；无有效回调、未接纳或回调异常时沿原流程停用自动模式。
 ---回调内注销/替换从下次派发生效，本次仍使用已调用回调的返回值。

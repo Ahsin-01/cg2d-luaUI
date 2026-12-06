@@ -287,6 +287,15 @@ function ModuleBase:GetAutoCopliotRoute()
     return self:getAutoCopliotRoute()
 end
 
+-- è®¢é˜…æ‰€å±ä¼šè¯çš„æ¿€æ´»çŠ¶æ€å˜åŒ–ï¼›æ¨¡å—å¸è½½æ—¶è‡ªåŠ¨æ³¨é”€ã€‚
+function ModuleBase:onSessionActiveStateChange(callback)
+    return self:ownEvent(winmgr_fn('OnSessionActiveStateChange')(callback))
+end
+
+function ModuleBase:OnSessionActiveStateChange(callback)
+    return self:onSessionActiveStateChange(callback)
+end
+
 function ModuleBase:onSceneStateChanged(callback)
     return self:ownEvent(winmgr_fn('OnSceneStateChanged')(callback))
 end
@@ -303,7 +312,7 @@ function ModuleBase:OnWindowFocusChanged(callback)
     return self:onWindowFocusChanged(callback)
 end
 
--- ¶©ÔÄÈ«²¿´°¿ÚµÄ´´½¨ÊÂ¼ş£»ÑØÓÃ ownEvent£¬ÔÚÄ£¿éĞ¶ÔØÊ±×Ô¶¯×¢Ïú¡£
+-- è®¢é˜…å…¨éƒ¨çª—å£çš„åˆ›å»ºäº‹ä»¶ï¼›æ²¿ç”¨ ownEventï¼Œåœ¨æ¨¡å—å¸è½½æ—¶è‡ªåŠ¨æ³¨é”€ã€‚
 function ModuleBase:onWindowOpen(callback)
     return self:ownEvent(winmgr_fn('OnWindowOpen')(callback))
 end
@@ -352,17 +361,17 @@ function ModuleBase:OnKeyPress(...)
     return self:onKeyPress(...)
 end
 
----@param callback fun(x: integer, y: integer, delta: integer): boolean|nil @ÏûÏ¢·¢ÉúÊ±µÄÓÎÏ·×ø±ê£»·µ»Ø true À¹½Ø
+---@param callback fun(x: integer, y: integer, delta: integer): boolean|nil @æ¶ˆæ¯å‘ç”Ÿæ—¶çš„æ¸¸æˆåæ ‡ï¼›è¿”å› true æ‹¦æˆª
 function ModuleBase:onMouseWheel(callback)
     return self:ownEvent(winmgr_fn('OnMouseWheel')(callback))
 end
 
----@param callback fun(x: integer, y: integer, delta: integer): boolean|nil @ÏûÏ¢·¢ÉúÊ±µÄÓÎÏ·×ø±ê£»·µ»Ø true À¹½Ø
+---@param callback fun(x: integer, y: integer, delta: integer): boolean|nil @æ¶ˆæ¯å‘ç”Ÿæ—¶çš„æ¸¸æˆåæ ‡ï¼›è¿”å› true æ‹¦æˆª
 function ModuleBase:OnMouseWheel(callback)
     return self:onMouseWheel(callback)
 end
 
----@param callback LuaAutoBattleCallback @±¾»á»°µ¥´¦ÀíÆ÷£»ĞÂ×¢²áÌæ»»¾É×¢²á£¬Ä£¿éĞ¶ÔØ×Ô¶¯×¢Ïú
+---@param callback LuaAutoBattleCallback @æœ¬ä¼šè¯å•å¤„ç†å™¨ï¼›æ–°æ³¨å†Œæ›¿æ¢æ—§æ³¨å†Œï¼Œæ¨¡å—å¸è½½è‡ªåŠ¨æ³¨é”€
 function ModuleBase:onAutoBattleEvent(callback)
     return self:ownEvent(winmgr_fn('OnAutoBattleEvent')(callback))
 end
@@ -422,7 +431,7 @@ function ModuleBase:PlayFixedBGM(...)
     return self:playFixedBGM(...)
 end
 
--- ³ÖÓĞÎÄ¼şÒôÀÖ¾ä±ú£¬Ä£¿éĞ¶ÔØÊ±Í£Ö¹²¥·Å¡£
+-- æŒæœ‰æ–‡ä»¶éŸ³ä¹å¥æŸ„ï¼Œæ¨¡å—å¸è½½æ—¶åœæ­¢æ’­æ”¾ã€‚
 function ModuleBase:playBGMFile(path, options)
     local handle, err = winmgr_fn('PlayBGMFile')(path, options)
     if handle then
