@@ -213,6 +213,7 @@ function LuaEventHandle:Unregister() end
 ---@field imageHover integer|nil @默认 image
 ---@field imagePress integer|nil @默认 image
 ---@field color integer|nil @默认 0xffffffff
+---@field trans integer|nil @不透明度百分比 0~100，不写即 100（100 完全不透明、0 全透明）
 
 ---@class LuaPngRect
 ---@field x integer
@@ -230,6 +231,7 @@ function LuaEventHandle:Unregister() end
 ---@field imagePress string|nil
 ---@field imagePressRect LuaPngRect|nil
 ---@field color integer|nil @默认 0xffffffff
+---@field trans integer|nil @不透明度百分比 0~100，不写即 100（100 完全不透明、0 全透明）
 
 ---@class LuaCanvasShape
 ---@field type string @line/rect/rectBorder/circle/circleBorder/path/pathBorder
@@ -260,6 +262,7 @@ function LuaEventHandle:Unregister() end
 ---@field action integer|nil @动画动作
 ---@field dir integer|nil @动画方向
 ---@field revert integer|nil @倒序播放：1，正序播放：0
+---@field trans integer|nil @不透明度百分比 0~100，不写即 100（100 完全不透明、0 全透明）
 
 ---@class LuaTextParam: LuaControlBaseParam
 ---@field x integer|nil @文本框左上角X，默认0；相对窗口或父容器内容区
@@ -271,6 +274,7 @@ function LuaEventHandle:Unregister() end
 ---@field font integer|nil @默认 0；使用 font.yml 字体 ID，找不到时回退 0
 ---@field fontType integer|nil @font 未填时使用
 ---@field color integer|nil @默认 0，仅低 8 位生效
+---@field trans integer|nil @不透明度百分比 0~100，不写即 100（100 完全不透明、0 全透明）
 
 ---@class LuaTextInputParam: LuaControlBaseParam
 ---@field text string|nil @默认空字符串
